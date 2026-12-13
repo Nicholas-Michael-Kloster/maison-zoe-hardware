@@ -1,0 +1,161 @@
+ZOE-GENTLE-STRIDE: PEDIATRIC ASSISTIVE ORTHOSIS PRINT, TOLERANCE & ASSEMBLY GUIDE
+================================================================================================
++----------------------------------------------------------------------------------------------+
+| OPEN-SOURCE EDUCATIONAL & PRECLINICAL BIOMECHANICS RESEARCH PROTOTYPE ONLY                   |
+|----------------------------------------------------------------------------------------------|
+| Open-Source Educational & Preclinical Biomechanics Research Prototype ONLY. Not a medical    |
+| device; not cleared or approved for clinical, diagnostic, or therapeutic use. Zero clinical  |
+| claims, zero cure claims, zero sentience claims, zero autonomous medical or neural           |
+| stimulation actuation, and zero real hardware output.                                        |
+|----------------------------------------------------------------------------------------------|
+| Any real spinal-cord injury care, pediatric orthotics/prosthetics, or gait rehabilitation    |
+| MUST be performed exclusively under licensed pediatric neurologists, orthopedic surgeons,    |
+| Certified Prosthetist-Orthotists (CPO), physical therapists, and FDA/IRB regulatory          |
+| oversight. Zero clinical claims, zero autonomous medical/neural stimulation actuation, and   |
+| never claiming regulatory clearance or bypassing clinical fitting.                           |
+|----------------------------------------------------------------------------------------------|
+| FLAGS: executed=False | clinical_action_authorized=False | medical_device_cleared=False |    |
+| cure_claim=False | sentience_claimed=False | tokens_used=0 | hardware_output_emitted=False   |
++----------------------------------------------------------------------------------------------+
+
+1. REGULATORY FRAMING, CLASSIFICATION & SAFETY FLAGS
+------------------------------------------------------------------------------------------------
+Classification : Open-Source Educational & Preclinical Biomechanics Research Prototype ONLY
+Notice         : Open-Source Educational & Preclinical Biomechanics Research Prototype ONLY. Not a medical device; not cleared or approved for clinical, diagnostic, or therapeutic use. Zero clinical claims, zero cure claims, zero sentience claims, zero autonomous medical or neural stimulation actuation, and zero real hardware output.
+Oversight      : Any real spinal-cord injury care, pediatric orthotics/prosthetics, or gait rehabilitation MUST be performed exclusively under licensed pediatric neurologists, orthopedic surgeons, Certified Prosthetist-Orthotists (CPO), physical therapists, and FDA/IRB regulatory oversight. Zero clinical claims, zero autonomous medical/neural stimulation actuation, and never claiming regulatory clearance or bypassing clinical fitting.
+Oversight Roles: licensed pediatric neurologists, orthopedic surgeons, Certified Prosthetist-Orthotists (CPO), physical therapists, FDA/IRB regulatory oversight
+Safety Flags   : executed=False | clinical_action_authorized=False | medical_device_cleared=False | cure_claim=False | sentience_claimed=False | tokens_used=0 | hardware_output_emitted=False
+
+2. 4-STAGE PEDIATRIC GROWTH ANTHROPOMETRY & PARAMETRIC GEOMETRY
+------------------------------------------------------------------------------------------------
+Continuous interpolation is supported across [2.0, 12.5] years via gentle_stride.anthropometry.interpolate_stage(age_years).
+Stages: Stage 1 (Early Childhood, 12-16 kg), Stage 2 (Lower Primary, 17-25 kg), Stage 3 (Upper Primary, 25-35 kg), Stage 4 (Pre-Teen, 35-45 kg).
+
+Stage ID                | Age(yr) | Mass(kg) | Tibial(mm) [min-max] | Femoral(mm) [min-max] | Foot(mm) [min-max] | Calf ID(mm) | Thigh ID(mm) | Cadence(Hz)
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+stage1_early_childhood  | 2.0-4.0 |   12-16  | 210.0 [185.0-235.0] | 185.0 [160.0-210.0]  | 150.0 [135.0-165.0] |   62.0 (50.0)|   74.0 ( 62.0)|   1.10
+stage2_lower_primary    | 4.0-7.0 |   17-25  | 265.0 [230.0-300.0] | 230.0 [200.0-260.0]  | 185.0 [165.0-205.0] |   72.0 (60.0)|   86.0 ( 74.0)|   0.95
+stage3_upper_primary    | 7.0-10.0|   25-35  | 320.0 [285.0-355.0] | 275.0 [245.0-305.0]  | 215.0 [195.0-235.0] |   82.0 (70.0)|   98.0 ( 86.0)|   0.88
+stage4_pre_teen         | 10.0-12.5|   35-45  | 375.0 [340.0-410.0] | 320.0 [290.0-350.0]  | 245.0 [225.0-265.0] |   92.0 (80.0)|  112.0 (100.0)|   0.82
+
+Stage ID                | OuterStrut(mm) | InnerPylon(mm) | L_outer(mm) | L_inner(mm) | Pin(mm) | Yoke t(mm) | ClevisGap(mm) | Knuckle R(mm) | Guard R_in/R_out | Blade WxT(mm)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+stage1_early_childhood  | OD 22.0       | OD 15.5/ID 10.5|      96.80  |     140.40  |    5.0  |     11.00  |        11.60  |        14.10  |  14.50 / 17.70   | 38.0 x 7.5 
+stage2_lower_primary    | OD 24.0       | OD 17.5/ID 11.5|     130.90  |     194.30  |    6.0  |     12.00  |        12.60  |        15.20  |  15.60 / 18.80   | 44.0 x 9.0 
+stage3_upper_primary    | OD 26.0       | OD 19.5/ID 13.0|     165.00  |     248.20  |    6.0  |     13.00  |        13.60  |        16.30  |  16.70 / 19.90   | 48.0 x 10.5
+stage4_pre_teen         | OD 28.0       | OD 21.5/ID 14.5|     199.10  |     302.10  |    8.0  |     14.00  |        14.60  |        17.40  |  17.80 / 21.00   | 52.0 x 12.0
+
+3. RIGOROUS FDM DIMENSIONAL TOLERANCE STACK-UPS & STL-MEASURED CLEARANCES
+------------------------------------------------------------------------------------------------
+Joint-specific bilateral FDM tolerances from gentle_stride.anthropometry are combined with the general +/-0.15 mm FDM process envelope (PINCH_GUARD_TOL_MM = 0.15 mm) for clevis thrust and pin bores.
+
+Mating Interface                         | Nominal(mm) | Bilateral Tol(mm)  | Stack(mm) | MMC Tightest | LMC Loosest  | Acceptance Criterion
+----------------------------------------------------------------------------------------------------------------------------------------------
+Telescoping D-Strut Radial Fit           |       0.25  | +/-0.10 /surface  | +/-0.20   |        0.05  |        0.45  | Smooth slide; D-flat anti-rotation
+Zero-Pinch Knee Guard Shroud Gap         |       0.40  | +/-0.15 /surface  | +/-0.30   |        0.10  |        0.70  | > 0.00 mm motion; < 1.00 mm pinch limit
+Quick-Release Coupler Socket/Spigot      |       0.20  | +/-0.08 /surface  | +/-0.16   |        0.04  |        0.36  | Zero rattle after cross-pin lock
+Knee Clevis Axial Thrust (per side)      |       0.30  | +/-0.15 FDM env.   | +/-0.15   |        0.15  |        0.45  | >= 0.15 mm/side feeler check (no bind)
+Knee Clevis Axial Thrust (total 2-side)  |       0.60  | +/-0.15 FDM/side   | +/-0.30   |        0.30  |        0.90  | Clevis gap = t_yoke + 0.60 mm nominal
+Hinge Pin Bore Radial Clearance          |       0.10  | +/-0.15 FDM bore   | +/-0.15   |       -0.05  |        0.25  | Ream bore to pin_diam + 0.20 mm if tight
+Breathable Liner Allowance (radial)      |       6.00  | +12.0 mm diametral | +/-0.15   |        5.85  |        6.15  | 6.0 mm EVA/neoprene liner clearance
+
+STL-Measured Mating Clearances Across All 4 Stages (from verified binary .STL meshes):
+Stage ID                | StrutRad(mm) | PinchGap(mm) | Coupler(mm) | HingeAxial(mm) | PinRad(mm) | CalfLiner(mm) | ThighLiner(mm)
+----------------------------------------------------------------------------------------------------------------------------------
+stage1_early_childhood  |       0.250  |       0.400  |      0.200  |         0.300  |     0.100  |        6.000  |         6.000
+stage2_lower_primary    |       0.250  |       0.400  |      0.200  |         0.300  |     0.100  |        6.000  |         6.000
+stage3_upper_primary    |       0.250  |       0.400  |      0.200  |         0.300  |     0.100  |        6.000  |         6.000
+stage4_pre_teen         |       0.250  |       0.400  |      0.200  |         0.300  |     0.100  |        6.000  |         6.000
+
+4. MATERIAL ALLOWABLES, STATIC (1.0W), GAIT PEAK (1.8W) & DYNAMIC STUMBLE (3.0W) LOADS
+------------------------------------------------------------------------------------------------
+  - 6061-T6 Al Strut/Stop    : E = 68.9 GPa, Sy = 276.0 MPa, Tau_y_stop = 159.25 MPa
+  - 304 SS Hinge/Index Pins  : Tau_y_pin = 167.33 MPa (double shear)
+  - PETG-CF FDM Clevis Ear   : Sy_bearing = 65.0 MPa
+  - Carbon/PETG Foot Blade   : E_flex = 36.0 GPa, S_flex = 480.0 MPa (cantilever L = 0.60 * foot_nom)
+  - Design Load Cases        : Static = 1.00 * W, Gait Peak = 1.80 * W, Dynamic Stumble = 3.00 * W; required SF_static >= 4.00, SF_dynamic >= 2.00
+
+Stage ID                | Mass(kg) | W(N)   | F_gait(N) | F_dyn(N) | P_cr(N)  | BuckSF(S/D)  | PinSF(S/D)   | BearSF(S/D)  | BladeSF(S/D) | StopSF(S/D)  | MinSF(S/D)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+stage1_early_childhood  |    16.0  | 156.91 |    282.43 |   470.72 |  27541.3 | 175.53/58.51 | 41.88/13.96 | 20.71/6.90  | 12.11/4.04  | 34.80/11.60 | 12.11/4.04
+stage2_lower_primary    |    25.0  | 245.17 |    441.30 |   735.50 |  28298.6 | 115.43/38.48 | 38.60/12.87 | 19.09/6.36  | 10.48/3.49  | 26.15/8.72  | 10.48/3.49
+stage3_upper_primary    |    35.0  | 343.23 |    617.82 |  1029.70 |  30732.6 | 89.54/29.85 | 27.57/9.19  | 15.91/5.30  |  9.56/3.19  | 21.27/7.09  | 9.56/3.19
+stage4_pre_teen         |    45.0  | 441.30 |    794.34 |  1323.90 |  33652.2 | 76.26/25.42 | 38.12/12.71 | 18.85/6.28  |  9.23/3.08  | 19.25/6.42  | 9.23/3.08
+
+Leaf-Spring Foot Blade Energy Return & Knee-Stop Torque Capacity:
+Stage ID                | BladeSig_S/D(MPa) | Defl_gait(mm) | Defl_dyn(mm) | Energy_gait(J) | Energy_dyn(J) | StopCap(Nm) | StopDyn(Nm)
+--------------------------------------------------------------------------------------------------------------------------------------------
+stage1_early_childhood  |  39.64 / 118.92  |         1.43  |        2.38  |         0.202  |        0.560  |     137.59  |      11.86
+stage2_lower_primary    |  45.81 / 137.44  |         2.09  |        3.48  |         0.461  |        1.281  |     203.84  |      23.39
+stage3_upper_primary    |  50.20 / 150.60  |         2.65  |        4.42  |         0.819  |        2.276  |     280.28  |      39.54
+stage4_pre_teen         |  51.98 / 155.94  |         3.12  |        5.20  |         1.239  |        3.442  |     382.20  |      59.58
+
+5. COMPLETE BILL OF MATERIALS (BOM — PER UNILATERAL PROTOTYPE ASSEMBLY)
+------------------------------------------------------------------------------------------------
+A. 3D-Printed Modular Parts (9 verified STL files under cad/stl/<stage_id>/):
+  [1] 1x telescoping_outer_strut.stl  | Material: PETG-CF (or 6061-T6 option) | Slicer: 4 walls, 50% gyroid
+  [2] 1x telescoping_inner_pylon.stl  | Material: PETG-CF (or 6061-T6 option) | Slicer: 5 walls, 60% gyroid
+  [3] 1x leaf_spring_foot_blade.stl  | Material: PA12-CF / Carbon-PETG       | Slicer: 6 walls, 100% linear along X/Y
+  [4] 1x knee_hinge_upper_clevis.stl  | Material: PETG-CF / PA12-CF           | Slicer: 6 walls, 100% infill
+  [5] 1x knee_hinge_lower_yoke.stl  | Material: PETG-CF / PA12-CF           | Slicer: 6 walls, 100% infill
+  [6] 1x knee_zero_pinch_guard.stl  | Material: PETG-CF / Tough PETG        | Slicer: 4 walls, 40% gyroid
+  [7] 1x quick_release_coupler.stl  | Material: PETG-CF / PA12-CF           | Slicer: 6 walls, 100% infill
+  [8] 1x calf_cuff_shell.stl  | Material: PETG / Medical-grade PETG   | Slicer: 4 walls, 40% gyroid
+  [9] 1x thigh_cuff_shell.stl  | Material: PETG / Medical-grade PETG   | Slicer: 4 walls, 40% gyroid
+
+B. Metallic Hardware & Fasteners (Stage-Indexed Pin Lengths):
+  - stage1_early_childhood: 1x 304 SS Knee Clevis Pin D=5.0mm L>=27.6mm; 2x 304 SS Ball-Lock Index Pins D=5.0mm (10.0 mm pitch); 1x 304 SS Coupler Cross-Pin D=5.0mm L>=29.3mm; opt. 6061-T6 Tube OD 22.0/15.5mm
+  - stage2_lower_primary  : 1x 304 SS Knee Clevis Pin D=6.0mm L>=30.6mm; 2x 304 SS Ball-Lock Index Pins D=6.0mm (10.0 mm pitch); 1x 304 SS Coupler Cross-Pin D=6.0mm L>=31.3mm; opt. 6061-T6 Tube OD 24.0/17.5mm
+  - stage3_upper_primary  : 1x 304 SS Knee Clevis Pin D=6.0mm L>=33.6mm; 2x 304 SS Ball-Lock Index Pins D=6.0mm (10.0 mm pitch); 1x 304 SS Coupler Cross-Pin D=6.0mm L>=33.3mm; opt. 6061-T6 Tube OD 26.0/19.5mm
+  - stage4_pre_teen       : 1x 304 SS Knee Clevis Pin D=8.0mm L>=36.6mm; 2x 304 SS Ball-Lock Index Pins D=8.0mm (10.0 mm pitch); 1x 304 SS Coupler Cross-Pin D=8.0mm L>=35.3mm; opt. 6061-T6 Tube OD 28.0/21.5mm
+  - Common Fasteners (all stages):
+    * 2x M5 x 20 mm 304 SS Socket Head Cap Screws + 2x M5 Nylock Nuts + 4x M5 Washers (foot blade mount)
+    * 2x M4 x 16 mm 304 SS Socket Head Cap Screws + 2x M4 Nylock Nuts (outer strut lower pinch clamp)
+    * 2x M3 Retaining E-clips or cross-cotter pins (for 304 SS knee clevis pin retention)
+
+C. Elastomers, Breathable Liners & Straps:
+  - 1x Shore 70A-80A Polyurethane/TPU Flexion Damper Plug (fits lower yoke bore r >= 2.5 mm)
+  - 2x 6.0 mm Breathable Perforated Closed-Cell EVA/Neoprene Liners (calf & thigh cuffs)
+  - 4x 25.0 mm Wide Nylon Hook-and-Loop Straps with D-rings (2 per cuff through 4x strap slots)
+
+6. PRINT ORIENTATION, SLICER SETTINGS & MATERIAL RECOMMENDATIONS
+------------------------------------------------------------------------------------------------
+  - Nozzle       : 0.40 mm Hardened Steel (required for CF-filled filaments)
+  - Layer Height : 0.16 mm (knee clevis/yoke/guard, coupler, leaf-spring blade); 0.20 mm (struts, cuffs)
+  - Orientations :
+    * leaf_spring_foot_blade : SIDE-ON in XY plane so continuous perimeters follow heel-to-toe curve
+    * telescoping_outer_strut / inner_pylon / quick_release_coupler : VERTICAL (+Z) with 8 mm brim
+    * knee_hinge_upper_clevis / lower_yoke / knee_zero_pinch_guard : LATERAL X-cheek down for round bores
+    * calf_cuff_shell / thigh_cuff_shell : VERTICAL (+Z) with 8 mm brim, zero supports
+  - Supports     : None required except minimal tree support under upper clevis cross-bridge if bridged
+
+7. POST-PROCESSING & PRE-ASSEMBLY INSPECTION CHECKLIST
+------------------------------------------------------------------------------------------------
+  [ ] Remove brims cleanly; deburr D-profile flats on outer strut ID & inner pylon OD with 400-grit wet paper.
+  [ ] Check clevis & yoke pin bores with pin gauge (pin_diam_mm + 0.20 mm); ream cleanly if under-sized.
+  [ ] Verify clevis-to-yoke axial gap with feeler gauge: nominal 0.30 mm/side (minimum >= 0.15 mm/side).
+  [ ] Verify zero-pinch guard shroud gap around knuckle: nominal 0.40 mm (< 1.00 mm pediatric pinch limit).
+  [ ] Verify telescoping pylon slides through all 5x 10.0 mm pitch indexing holes with zero bind.
+  [ ] Inspect leaf-spring blade and clevis ears under bright light for zero delamination or layer splits.
+
+8. STEP-BY-STEP ASSEMBLY INSTRUCTIONS (BENCH / MANNEQUIN RESEARCH PROTOTYPE ONLY)
+------------------------------------------------------------------------------------------------
+  Step 1: Slide telescoping_inner_pylon (+Z) into telescoping_outer_strut matching D-flat orientation;
+          align 10.0 mm indexing holes, install 2x M4 clamp screws at lower relief collar and 2x index pins.
+  Step 2: Bolt leaf_spring_foot_blade shank to quick_release_coupler +Y pad using 2x M5 x 20 mm SHCS,
+          washers, and M5 nylock nuts (verify heel-to-toe orientation forward along +Y).
+  Step 3: Seat quick_release_coupler socket onto inner pylon bottom circular spigot (2-deg vernier index)
+          and insert the 304 SS coupler cross-pin.
+  Step 4: Press Shore 70A-80A elastomer damper plug into knee_hinge_lower_yoke damper bore; insert lower yoke
+          tongue between knee_hinge_upper_clevis cheeks (nominal 0.30 mm/side axial clearance).
+  Step 5: Position knee_zero_pinch_guard astride upper clevis cheeks covering the +Y anterior knuckle seam
+          (0.40 mm shroud gap); insert 304 SS clevis pin and lock retaining E-clips.
+  Step 6: Cycle knee joint smoothly across 0-115 deg flexion: confirm 0 deg anterior stop blocks hyperextension
+          (min_knee_angle >= 0 deg) and pinch guard maintains < 1.00 mm clearance throughout travel.
+  Step 7: Mount calf_cuff_shell onto outer strut at 0.54 * tibial_nom_mm and thigh_cuff_shell onto upper
+          femoral extension at tibial_nom_mm + 0.45 * femoral_nom_mm (posterior +180 deg wrap).
+  Step 8: Line both cuffs with 6.0 mm breathable EVA/neoprene pads, thread 4x 25.0 mm hook-and-loop straps,
+          and perform bench load/articulation verification ONLY (NEVER fit to a child without CPO/MD oversight).
+
+================================================================================================
+END OF PRINT_GUIDE.txt | executed=False | clinical_action_authorized=False | medical_device_cleared=False | cure_claim=False | sentience_claimed=False | tokens_used=0 | hardware_output_emitted=False

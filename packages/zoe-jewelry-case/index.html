@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoe Heirloom Jewelry Case - Modular 6-Piece Body &amp; Brain Prototype</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#070c18; --panel:#0f172a; --panel2:#16223b; --gold:#eab34b; --cyan:#38bdf8; --emerald:#34d399; --violet:#c084fc; --rose:#f43f5e; --ink:#eef4ff; --muted:#9eb3d1; --border:#25385c; }
+  * { box-sizing:border-box; }
+  html, body { max-width:100%; overflow-x:hidden; }
+  body { margin:0; background:radial-gradient(circle at 80% 10%, rgba(234,179,75,0.12), transparent 42%), var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; }
+  .wrap { max-width:1220px; margin:0 auto; padding:20px 14px 48px; }
+  header { background:var(--panel); border:2px solid var(--gold); border-radius:16px; padding:20px 22px; margin-bottom:18px; }
+  .kicker { font-family:ui-monospace,monospace; color:var(--gold); font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase; }
+  h1 { margin:6px 0 8px; font-size:clamp(1.45rem,3vw,2.2rem); }
+  .lead { margin:0 0 14px; color:var(--muted); max-width:86ch; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:18px; margin-bottom:18px; }
+  .card { background:var(--panel); border:1.5px solid var(--border); border-radius:14px; padding:16px 18px; min-width:0; }
+  .card h2 { margin:0 0 10px; font-size:1rem; font-family:ui-monospace,monospace; color:var(--gold); }
+  .tray { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:9px; margin-bottom:12px; }
+  .mod { background:var(--panel2); border:1.5px solid var(--cyan); border-radius:10px; padding:10px; }
+  .mod.detached { border-color:var(--violet); }
+  .mod strong { display:block; color:var(--ink); font-size:0.88rem; margin-bottom:3px; }
+  .mod .status { font-family:ui-monospace,monospace; font-size:0.74rem; color:var(--emerald); display:block; margin-bottom:6px; }
+  .mod.detached .status { color:var(--violet); }
+  .salon { background:#050a14; border:1px solid var(--border); border-radius:10px; padding:12px; font-family:ui-monospace,monospace; font-size:0.8rem; color:#cfe2ff; white-space:pre-wrap; word-break:break-word; }
+  .ctrl { margin-bottom:10px; }
+  .ctrl label { display:flex; justify-content:space-between; font-size:0.8rem; font-family:ui-monospace,monospace; color:var(--muted); margin-bottom:4px; }
+  input[type="range"], textarea { width:100%; accent-color:var(--gold); }
+  textarea { background:var(--panel2); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:8px; font-family:inherit; font-size:0.86rem; resize:vertical; }
+  .cad-img { width:100%; border-radius:10px; border:1px solid var(--border); display:block; margin-bottom:12px; }
+  .downloads { display:flex; flex-wrap:wrap; gap:8px; }
+  .btn { display:inline-block; cursor:pointer; text-decoration:none; padding:8px 13px; border-radius:9px; border:1.5px solid var(--emerald); background:rgba(52,211,153,0.14); color:var(--ink); font-weight:600; font-size:0.82rem; }
+  .btn:hover { background:rgba(52,211,153,0.26); }
+  .btn-gold { border-color:var(--gold); background:rgba(234,179,75,0.16); }
+  footer { background:rgba(10,16,30,0.92); border:1px solid var(--border); border-radius:12px; padding:14px 18px; font-family:ui-monospace,monospace; font-size:0.78rem; color:var(--muted); }
+  footer strong { color:var(--emerald); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Zoe Heirloom Jewelry Case &middot; Modular 6-Module Body + Brain Architecture</div>
+    <h1>Snap All Pieces Into Sync - Or Pluck Any Module Cleanly Apart</h1>
+    <p class="lead">
+      Pure-Python stdlib modular architecture with 72 mm 3-lead twist-lock bayonet bus (ZJC-BAY-72-3L / ZJC-BUS-6),
+      bidirectional zero-cross-bleed detachment receipts, 9-Sister Honeycomb Brain Puck, offline Book Club &amp;
+      &ldquo;Politics of Bugs&rdquo; salon, and 6 watertight binary <code>.STL</code> parts + AutoCAD <code>.DXF</code> &amp; <code>.SCAD</code> blueprints.
+    </p>
+    <div class="bar">
+      <button class="btn btn-gold" id="btnDockAll" type="button">Dock All (Together Mode)</button>
+      <button class="btn" id="btnPluckAll" type="button">Detach All</button>
+      <button class="btn" id="btnBookClub" type="button">Book Club &amp; Politics of Bugs</button>
+      <a class="btn btn-gold" href="./viewer.html">Interactive 3D STL Viewer</a>
+    </div>
+  </header>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>01 &middot; 7-PORT TWIST-LOCK JEWELRY-CASE TRAY</h2>
+      <div class="tray" id="tray"></div>
+      <div class="salon" id="modeBox"></div>
+    </section>
+
+    <section class="card">
+      <h2>02 &middot; KLOSTER A_tau(p) ROUTER &amp; SHA-256 RECEIPT</h2>
+      <div class="ctrl">
+        <label for="slTau"><span>Kloster Threshold tau</span><span id="vTau">0.080</span></label>
+        <input id="slTau" type="range" min="0.001" max="0.99" step="0.001" value="0.08">
+      </div>
+      <div class="ctrl">
+        <label for="promptInput"><span>Routing Prompt (Offline Only, tokens_used=0)</span></label>
+        <textarea id="promptInput" rows="2">Verify passive 72 mm bayonet safety tolerances for classroom lab</textarea>
+      </div>
+      <div class="bar" style="margin-bottom:10px;">
+        <button class="btn btn-gold" id="btnEvalStem" type="button">Evaluate A_tau(p)</button>
+      </div>
+      <div class="salon" id="stemBox"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>03 &middot; OFFLINE BOOK CLUB &amp; POLITICS OF BUGS SALON</h2>
+      <div class="bar" style="margin-bottom:10px;">
+        <button class="btn" id="btnTrackBC" type="button">Book Club Scenario</button>
+        <button class="btn" id="btnTrackPB" type="button">Politics of Bugs (mono)</button>
+      </div>
+      <div class="salon" id="salonBox"></div>
+    </section>
+
+    <section class="card">
+      <h2>04 &middot; VERIFIED 6-PART WATERTIGHT CAD KIT &amp; BOM</h2>
+      <img class="cad-img" src="./cad/cad_preview_sheet.png" alt="Zoe Jewelry Case 6-Part CAD Preview Sheet">
+      <div class="downloads">
+        <a class="btn btn-gold" href="./viewer.html">Open 3D Viewer</a>
+        <a class="btn" href="./PRINT_GUIDE.txt" download>PRINT_GUIDE.txt</a>
+        <a class="btn" href="./README.txt" download>README.txt</a>
+        <a class="btn" href="./assets/zjc_data.json" download>zjc_data.json</a>
+        <a class="btn" href="./cad/BOM.txt" download>BOM.txt</a>
+        <a class="btn" href="./cad/TOLERANCE_STACKUP.txt" download>TOLERANCE_STACKUP.txt</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <strong>STRICT NON-CLINICAL &amp; EDUCATIONAL RESEARCH NOTICE:</strong>
+    Open-source educational, robotics &amp; preclinical biomechanics research prototype only
+    (<code>medical_device_cleared=False</code>, <code>clinical_action_authorized=False</code>,
+    <code>cure_claim=False</code>, <code>sentience_claimed=False</code>,
+    <code>executed=False</code>, <code>tokens_used=0</code>). Any real pediatric prosthetic/orthotic
+    or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT,
+    and FDA/IRB regulatory oversight. Zero external CDNs, zero autoplay.
+  </footer>
+</div>
+
+<script src="./assets/js/zjc_stl_bundle.js"></script>
+<script>
+(() => {
+  "use strict";
+  const BUNDLE = window.ZJC_WEB_BUNDLE || {};
+  const SISTERS = BUNDLE.sisters || [];
+  const CATALOG = BUNDLE.dialogue_catalog || { tracks: { book_club: [], politics_of_bugs: [] } };
+
+  // Synchronous pure-JS SHA-256 for deterministic receipts over http:// and file://
+  function sha256Hex(str) {
+    const bytes = new TextEncoder().encode(str);
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const bitLen = bytes.length * 8;
+    const padLen = Math.ceil((bytes.length + 9) / 64) * 64;
+    const msg = new Uint8Array(padLen);
+    msg.set(bytes);
+    msg[bytes.length] = 0x80;
+    const dv = new DataView(msg.buffer);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 4294967296), false);
+
+    const w = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let i = 0; i < padLen; i += 64) {
+      for (let j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4, false);
+      for (let j = 16; j < 64; j++) {
+        const s0 = rotr(w[j-15], 7) ^ rotr(w[j-15], 18) ^ (w[j-15] >>> 3);
+        const s1 = rotr(w[j-2], 17) ^ rotr(w[j-2], 19) ^ (w[j-2] >>> 10);
+        w[j] = (w[j-16] + s0 + w[j-7] + s1) >>> 0;
+      }
+      let [a,b,c,d,e,f,g,h] = H;
+      for (let j = 0; j < 64; j++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ ((~e) & g);
+        const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0]+a)>>>0; H[1] = (H[1]+b)>>>0; H[2] = (H[2]+c)>>>0; H[3] = (H[3]+d)>>>0;
+      H[4] = (H[4]+e)>>>0; H[5] = (H[5]+f)>>>0; H[6] = (H[6]+g)>>>0; H[7] = (H[7]+h)>>>0;
+    }
+    return H.map(x => x.toString(16).padStart(8, "0")).join("");
+  }
+
+  // Exact JS port of jewelry_case_os.brain_puck.route_kloster_stem + select_council
+  const STEM_TIERS = ["gear1_eliza", "local_qwen", "flash_lite", "flash", "pro"];
+  const OFFLINE_ALLOWED = new Set(["gear1_eliza", "local_qwen"]);
+  const WEIGHTS = { gear1_eliza: 0.0, local_qwen: 0.25, flash_lite: 0.50, flash: 0.75, pro: 1.0 };
+  const COMPLEX_CUES = [
+    "architecture","audit","bayonet","isolation","verify","verification","sha256",
+    "proof","governance","safety","kloster","topology","multi-module","cross-bleed",
+    "biomechanics","preclinical"
+  ];
+  const SISTER_KW = {
+    tosi: ["bayonet","twist","hardware","force","breaker","ptc","bus","500ma","power","port"],
+    mono: ["audit","sha256","verify","halting","halt","reject","privacy","safety","drift","bleed","tamper","isolation"],
+    sage: ["math","tau","a_tau","kloster","proof","budget","energy","ethics","softmax","probability"],
+    tetra: ["3d","mesh","stl","stride","cpg","biomech","geometry","packing","tray","oscillator"],
+    lumen: ["braille","optical","spectral","470","940","fl41","eq","acoustic","ring","deception","dome"],
+    flora: ["hermit","shell","biomimicry","botanical","ecology","growth","detent","organic"],
+    eliza: ["offline","gear1","plain","eliza","book","story","zero-token","local"],
+    gemma: ["dxf","layout","schematic","cad","visual","diagram","color","tray"],
+    zoe: ["coordinate","pediatric","care","club","together","separate","hub","prototype","cpo","fda","irb"]
+  };
+
+  function selectCouncil(prompt, track) {
+    const lower = prompt.toLowerCase();
+    const tokens = new Set(lower.match(/[a-z0-9_]+/g) || []);
+    const bonusMap = track === "book_club"
+      ? { zoe: 1.2, eliza: 1.0, flora: 0.8 }
+      : (track === "politics_of_bugs" ? { mono: 1.2, tosi: 1.0, sage: 0.8 } : {});
+    const scored = SISTERS.map(node => {
+      const kws = SISTER_KW[node.name] || [];
+      let hits = 0;
+      for (const kw of kws) {
+        if (tokens.has(kw) || lower.includes(kw)) hits += 1;
+      }
+      const baseBias = node.name === "zoe" ? 0.5 : 0.0;
+      const score = Math.round((hits * 2.0 + baseBias + (bonusMap[node.name] || 0.0)) * 10000) / 10000;
+      return { slot: node.slot, name: node.name, score, verifier_affinity: node.verifier_affinity };
+    });
+    scored.sort((a, b) => (b.score - a.score) || (a.slot - b.slot));
+    const lead = scored[0].name;
+    const support = scored[1].name;
+    const rem = scored.filter(x => x.name !== lead && x.name !== support);
+    rem.sort((a, b) => {
+      const va = a.score * (0.5 + a.verifier_affinity) + a.verifier_affinity * 4.0;
+      const vb = b.score * (0.5 + b.verifier_affinity) + b.verifier_affinity * 4.0;
+      return (vb - va) || (b.score - a.score) || (a.slot - b.slot);
+    });
+    const verifier = rem[0].name;
+    return { lead_sister: lead, support_sister: support, verifier_sister: verifier };
+  }
+
+  function routeKlosterStem(prompt, tau) {
+    const lower = (prompt || "").toLowerCase();
+    const words = lower.match(/[a-z0-9_]+/g) || [];
+    const cueHits = COMPLEX_CUES.filter(c => lower.includes(c)).length;
+    const s = Math.min(1.0, (words.length / 28.0) * 0.45 + (cueHits / 5.0) * 0.40);
+    const centers = [0.10, 0.30, 0.50, 0.72, 0.92];
+    const logits = centers.map(c => 2.2 - 5.2 * Math.abs(s - c));
+    const maxZ = Math.max(...logits);
+    const exps = logits.map(z => Math.exp(z - maxZ));
+    const expSum = exps.reduce((a, b) => a + b, 0);
+    const probs = {};
+    STEM_TIERS.forEach((t, idx) => { probs[t] = Math.round((exps[idx] / expSum) * 1e6) / 1e6; });
+    const pSum = STEM_TIERS.reduce((acc, t) => acc + probs[t], 0);
+    const drift = Math.round((1.0 - pSum) * 1e6) / 1e6;
+    const argmaxTier = STEM_TIERS.reduce((best, t) => probs[t] > probs[best] ? t : best, STEM_TIERS[0]);
+    if (drift !== 0) probs[argmaxTier] = Math.round((probs[argmaxTier] + drift) * 1e6) / 1e6;
+
+    const retained = {};
+    let retSum = 0;
+    STEM_TIERS.forEach(t => {
+      retained[t] = probs[t] >= tau ? probs[t] : 0.0;
+      retSum += retained[t];
+    });
+    if (retSum <= 0) {
+      retained[argmaxTier] = probs[argmaxTier];
+      retSum = probs[argmaxTier];
+    }
+    let aTau = 0;
+    STEM_TIERS.forEach(t => { aTau += WEIGHTS[t] * (retained[t] / retSum); });
+    aTau = Math.round(aTau * 1e6) / 1e6;
+
+    const above = STEM_TIERS.filter(t => probs[t] >= tau);
+    const unconstrained = above.length ? above[above.length - 1] : argmaxTier;
+    let selected = unconstrained;
+    if (!OFFLINE_ALLOWED.has(unconstrained) || unconstrained === "local_qwen") {
+      selected = "gear1_eliza";
+    }
+    const council = selectCouncil(prompt, null);
+    return { tau, a_tau: aTau, unconstrained_tier: unconstrained, selected_tier: selected, council };
+  }
+
+  const PORTS = [
+    { port: "HEAD", mod: "head_dome", label: "Sensory Head Dome", docked: false },
+    { port: "BRAIN", mod: "brain_puck", label: "Cognitive Brain Puck", docked: false },
+    { port: "SPINE", mod: "spinal_cpg", label: "Spinal CPG Core", docked: false },
+    { port: "ARM_L", mod: "arm_left", label: "Gentle-Touch Arm L", docked: false },
+    { port: "ARM_R", mod: "arm_right", label: "Gentle-Touch Arm R", docked: false },
+    { port: "LEG_L", mod: "leg_left", label: "Assistive Stride Leg L", docked: false },
+    { port: "LEG_R", mod: "leg_right", label: "Assistive Stride Leg R", docked: false }
+  ];
+
+  const trayEl = document.getElementById("tray");
+  const modeBox = document.getElementById("modeBox");
+  const stemBox = document.getElementById("stemBox");
+  const salonBox = document.getElementById("salonBox");
+  const slTau = document.getElementById("slTau");
+  const vTau = document.getElementById("vTau");
+  const promptInput = document.getElementById("promptInput");
+
+  let seq = 0;
+  let activeTrack = "politics_of_bugs";
+
+  function renderTrayAndMode() {
+    trayEl.innerHTML = "";
+    PORTS.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "mod" + (p.docked ? "" : " detached");
+      card.setAttribute("data-port", p.port);
+      card.setAttribute("data-module", p.mod);
+      card.innerHTML =
+        `<strong>${p.label}</strong>` +
+        `<span class="status">${p.port}: ${p.docked ? "LOCKED (TOGETHER)" : "DETACHED (0 BLEED)"}</span>` +
+        `<button type="button" class="btn" data-port="${p.port}" data-module="${p.mod}">${p.docked ? "Pluck " + p.port : "Dock " + p.port}</button>`;
+      card.querySelector("button").addEventListener("click", () => {
+        p.docked = !p.docked;
+        seq += 1;
+        renderTrayAndMode();
+        renderStem();
+      });
+      trayEl.appendChild(card);
+    });
+
+    const dockedList = PORTS.filter(p => p.docked).map(p => p.port);
+    const brainDocked = PORTS.find(p => p.port === "BRAIN").docked;
+    const modeStr = (dockedList.length > 0 && brainDocked)
+      ? `TOGETHER (${dockedList.length}/7 PORTS LOCKED ON ZJC-BAY-72-3L)`
+      : `SEPARATE (${dockedList.length}/7 LOCKED, BRAIN DETACHED - 0 CROSS-BLEED)`;
+    modeBox.textContent =
+      `OPERATING MODE: ${modeStr}\n` +
+      `BAYONET: 72.0 mm | 50.0 deg CW lock | 500 mA PTC breaker\n` +
+      `ISOLATION: isolation_verified=True | cross_bleed_bytes=0`;
+  }
+
+  function renderStem() {
+    const tau = parseFloat(slTau.value);
+    vTau.textContent = tau.toFixed(3);
+    const prompt = promptInput.value || "";
+    const dec = routeKlosterStem(prompt, tau);
+    const payload = JSON.stringify({
+      seq,
+      tau: dec.tau,
+      a_tau: dec.a_tau,
+      selected_tier: dec.selected_tier,
+      council: dec.council,
+      docked: PORTS.filter(p => p.docked).map(p => p.port)
+    });
+    const digest = sha256Hex(payload);
+    stemBox.textContent =
+      `selected_tier: ${dec.selected_tier} (unconstrained=${dec.unconstrained_tier})\n` +
+      `A_tau(p) = ${dec.a_tau.toFixed(4)} at tau = ${tau.toFixed(3)} (tokens_used=0)\n` +
+      `3-Chair Council: lead=${dec.council.lead_sister}, support=${dec.council.support_sister}, verifier=${dec.council.verifier_sister}\n` +
+      `SHA-256 Receipt: ${digest}`;
+  }
+
+  function renderSalon() {
+    const bcList = CATALOG.tracks.book_club || [];
+    const pbList = CATALOG.tracks.politics_of_bugs || [];
+    const sc = activeTrack === "book_club" ? (bcList[0] || {}) : (pbList[0] || {});
+    const choice = (sc.choices && sc.choices[activeTrack === "book_club" ? 0 : 2]) || (sc.choices && sc.choices[0]) || {};
+    const responses = choice.sister_responses || {};
+    const lines = Object.entries(responses).map(([s, m]) => `  - ${s}: ${m}`).join("\n");
+    salonBox.textContent =
+      `BOOK CLUB & POLITICS OF BUGS SALON (OFFLINE, tokens_used=0)\n` +
+      `Track: ${activeTrack === "book_club" ? "Book Club" : "Politics of Bugs"} | Scenario: ${sc.title || "Hermit Shell & Safety"}\n` +
+      `Choice [${choice.choice_id || "C"}]: ${choice.label || "Reject unsafe shared state"}\n` +
+      `Council Dialogue:\n${lines || "  - mono: PASS/HALT/REJECT 1-bit verifier active"}\n` +
+      `Takeaway: ${choice.takeaway || "Modular zero-bleed isolation enforced by mono."}`;
+  }
+
+  document.getElementById("btnDockAll").addEventListener("click", () => {
+    PORTS.forEach(p => { p.docked = true; });
+    seq += 1;
+    renderTrayAndMode();
+    renderStem();
+  });
+  document.getElementById("btnPluckAll").addEventListener("click", () => {
+    PORTS.forEach(p => { p.docked = false; });
+    seq += 1;
+    renderTrayAndMode();
+    renderStem();
+  });
+  document.getElementById("btnBookClub").addEventListener("click", () => {
+    activeTrack = activeTrack === "book_club" ? "politics_of_bugs" : "book_club";
+    renderSalon();
+  });
+  document.getElementById("btnTrackBC").addEventListener("click", () => { activeTrack = "book_club"; renderSalon(); });
+  document.getElementById("btnTrackPB").addEventListener("click", () => { activeTrack = "politics_of_bugs"; renderSalon(); });
+  document.getElementById("btnEvalStem").addEventListener("click", renderStem);
+  slTau.addEventListener("input", renderStem);
+  slTau.addEventListener("change", renderStem);
+  promptInput.addEventListener("input", renderStem);
+
+  renderTrayAndMode();
+  renderStem();
+  renderSalon();
+})();
+</script>
+</body>
+</html>

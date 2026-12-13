@@ -1,0 +1,72 @@
+{
+  "name": "zoe_sim_textile_sockets",
+  "parts": [
+    {
+      "tier": "standard",
+      "file": "sim_standard_25x15_socket.stl",
+      "sim_core_mm": [
+        25.0,
+        15.0,
+        2.4
+      ],
+      "overall_bbox_mm": [
+        31.0,
+        21.0,
+        3.4
+      ],
+      "triangles": 40,
+      "volume_cm3": 1.569,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "watertight_manifold": true
+    },
+    {
+      "tier": "micro",
+      "file": "sim_micro_15x12_socket.stl",
+      "sim_core_mm": [
+        15.0,
+        12.0,
+        2.0
+      ],
+      "overall_bbox_mm": [
+        21.0,
+        18.0,
+        3.0
+      ],
+      "triangles": 40,
+      "volume_cm3": 0.743,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "watertight_manifold": true
+    },
+    {
+      "tier": "nano",
+      "file": "sim_nano_12p3x8p3_socket.stl",
+      "sim_core_mm": [
+        12.3,
+        8.3,
+        1.5
+      ],
+      "overall_bbox_mm": [
+        18.3,
+        14.3,
+        2.5
+      ],
+      "triangles": 40,
+      "volume_cm3": 0.419,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_tris": 0,
+      "watertight_manifold": true
+    }
+  ],
+  "safety": {
+    "medical_device_cleared": false,
+    "clinical_action_authorized": false,
+    "sentience_claimed": false,
+    "executed": false,
+    "tokens_used": 0
+  }
+}

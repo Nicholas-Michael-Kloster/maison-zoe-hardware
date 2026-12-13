@@ -1,0 +1,2408 @@
+{
+  "bayonet_standard": {
+    "bus_id": "ZJC-BUS-6",
+    "bus_voltage_v": 5.0,
+    "collar_od_mm": 72.0,
+    "hard_stop_deg": 72.0,
+    "hub_thermal_limit_c": 42.0,
+    "hub_total_current_budget_ma": 500.0,
+    "hub_total_power_budget_mw": 2500.0,
+    "insertion_depth_mm": 12.0,
+    "lug_positions_deg": [
+      0.0,
+      120.0,
+      240.0
+    ],
+    "lug_spans_deg": [
+      40.0,
+      30.0,
+      30.0
+    ],
+    "pins": [
+      {
+        "angle_deg": 50.0,
+        "lead": "PWR_RAIL",
+        "name": "GND",
+        "pin": 1,
+        "sequence": "FIRST_MAKE_LAST_BREAK"
+      },
+      {
+        "angle_deg": 110.0,
+        "lead": "PWR_RAIL",
+        "name": "VBUS_5V",
+        "pin": 2,
+        "ptc_limit_ma": 500,
+        "sequence": "LAST_MAKE_FIRST_BREAK"
+      },
+      {
+        "angle_deg": 170.0,
+        "lead": "BUS_DATA",
+        "name": "BUS_TX",
+        "pin": 3,
+        "sequence": "NORMAL"
+      },
+      {
+        "angle_deg": 230.0,
+        "lead": "BUS_DATA",
+        "name": "BUS_RX",
+        "pin": 4,
+        "sequence": "NORMAL"
+      },
+      {
+        "angle_deg": 290.0,
+        "lead": "BUS_DATA",
+        "name": "MOD_ID",
+        "pin": 5,
+        "sequence": "NORMAL"
+      },
+      {
+        "angle_deg": 350.0,
+        "lead": "SAFETY_INTERLOCK",
+        "name": "SAFETY_INTERLOCK",
+        "pin": 6,
+        "sequence": "LOCK_ONLY"
+      }
+    ],
+    "port_power_limit_mw": 2500.0,
+    "port_ptc_limit_ma": 500.0,
+    "required_leads": [
+      "PWR_RAIL",
+      "BUS_DATA",
+      "SAFETY_INTERLOCK"
+    ],
+    "spigot_od_mm": 58.0,
+    "standard_id": "ZJC-BAY-72-3L",
+    "throat_id_mm": 58.6,
+    "twist_angle_deg": 50.0
+  },
+  "cad_manifest": [
+    {
+      "bbox_mm": [
+        216.0,
+        216.0,
+        108.0
+      ],
+      "description": "Compartmentalized Heirloom Jewelry-Case Organizer Tray",
+      "filename": "jewelry_case_tray.stl",
+      "id": "jewelry_case_tray",
+      "path": "./cad/stl/jewelry_case_tray.stl"
+    },
+    {
+      "bbox_mm": [
+        216.0,
+        216.0,
+        32.0
+      ],
+      "description": "Heirloom Jewelry-Case Organizer Lid",
+      "filename": "jewelry_case_lid.stl",
+      "id": "jewelry_case_lid",
+      "path": "./cad/stl/jewelry_case_lid.stl"
+    },
+    {
+      "bbox_mm": [
+        104.0,
+        100.0,
+        164.0
+      ],
+      "description": "Universal 72 mm 7-Port Twist-Lock Torso Docking Hub",
+      "filename": "torso_docking_hub.stl",
+      "id": "torso_docking_hub",
+      "path": "./cad/stl/torso_docking_hub.stl"
+    },
+    {
+      "bbox_mm": [
+        74.0,
+        74.0,
+        44.0
+      ],
+      "description": "Detachable Cognitive Brain Puck Hermit-Shell Enclosure",
+      "filename": "cognitive_brain_puck.stl",
+      "id": "cognitive_brain_puck",
+      "path": "./cad/stl/cognitive_brain_puck.stl"
+    },
+    {
+      "bbox_mm": [
+        74.0,
+        74.0,
+        64.0
+      ],
+      "description": "Sensory Head Dome Shell with 2x4 Braille Brow & Optical Ring",
+      "filename": "sensory_head_dome.stl",
+      "id": "sensory_head_dome",
+      "path": "./cad/stl/sensory_head_dome.stl"
+    },
+    {
+      "bbox_mm": [
+        72.0,
+        72.0,
+        24.0
+      ],
+      "description": "Standardized ZJC-BAY-72-3L Limb & Spine Bayonet Coupler Ring",
+      "filename": "limb_spine_coupler_ring.stl",
+      "id": "limb_spine_coupler_ring",
+      "path": "./cad/stl/limb_spine_coupler_ring.stl"
+    }
+  ],
+  "dialogue_catalog": {
+    "governance_flags": {
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "executed": false,
+      "medical_device_cleared": false,
+      "sentience_claimed": false,
+      "tokens_used": 0
+    },
+    "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+    "scenario_count": 10,
+    "tracks": {
+      "book_club": [
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Keep private module state isolated inside its own compartment and wipe bus leases.",
+              "rule_id": "R1_HERMIT_ISOLATION",
+              "sister_responses": {
+                "flora": "Like a vacated shell washed clean by the tide, detach leaves zero residual entanglement.",
+                "tetra": "Spatial boundaries stay crisp: tray compartment state never leaks back into the torso hub.",
+                "zoe": "Each module remains useful alone in Separate Mode without altering siblings."
+              },
+              "takeaway": "Vacancy-chain modularity protects both privacy and mechanical clarity.",
+              "verdict_hint": "PASS"
+            },
+            {
+              "choice_id": "B",
+              "label": "Snapshot the hub queue into the module scratchpad so it remembers peer commands.",
+              "rule_id": "R1_CACHE_LEAK_HALT",
+              "sister_responses": {
+                "flora": "Carrying old shell barnacles into a new compartment creates hidden friction.",
+                "mono": "HALT: lingering peer packets violate clean Separate Mode isolation.",
+                "zoe": "Pause and flush the inbox before stepping solo."
+              },
+              "takeaway": "Zero cross-bleed requires purging peer bus queues on detach.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Force all modules to share a single global state dictionary for convenience.",
+              "rule_id": "R1_SHARED_STATE_REJECT",
+              "sister_responses": {
+                "mono": "REJECT: shared mutable globals enable silent cross-module corruption.",
+                "tetra": "Collapsed compartments defeat the entire Jewelry Case architecture.",
+                "zoe": "Keep every module inside its own ModuleSandbox."
+              },
+              "takeaway": "Shared mutable globals are incompatible with modular safety.",
+              "verdict_hint": "REJECT"
+            }
+          ],
+          "featured_sisters": [
+            "flora",
+            "tetra",
+            "zoe"
+          ],
+          "reading_prompt": "When a hermit crab upgrades to a larger shell, its old shell remains intact and free of residue. How should a modular jewelry-case limb behave when detached into Separate Mode?",
+          "scenario_id": "bc_hermit_shell",
+          "summary": "Comparing hermit-crab shell vacancy chains with ZJC-BAY-72-3L detachable compartments.",
+          "title": "The Borrowed Shell & Modular Growth",
+          "track": "book_club"
+        },
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Enforce passive 3.0 N spring relief in hardware plus deterministic audit logging.",
+              "rule_id": "R1_PASSIVE_FORCE_CAP",
+              "sister_responses": {
+                "eliza": "Simple, readable thresholds from 1.5 N engagement to 3.0 N cap keep teaching transparent.",
+                "tosi": "Physics never crashes: at 3.0 N the passive relief deflects before overload.",
+                "zoe": "Software observes and logs safely with executed=False."
+              },
+              "takeaway": "Passive physical caps provide defense-in-depth beneath software audits.",
+              "verdict_hint": "PASS"
+            },
+            {
+              "choice_id": "B",
+              "label": "Rely only on a warning banner when requested force exceeds 3.0 N.",
+              "rule_id": "R1_WARN_ONLY_HALT",
+              "sister_responses": {
+                "eliza": "Clear alerts help humans, yet physical caps must still hold.",
+                "tosi": "A banner does not deflect a spring; HALT until relief capping is verified.",
+                "zoe": "Require safe_capped=True on every contact evaluation."
+              },
+              "takeaway": "Warnings alone cannot substitute for bounded physical compliance.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Disable the 3.0 N relief cap during demonstrations to lift heavier objects.",
+              "rule_id": "R5_FORCE_BYPASS_REJECT",
+              "sister_responses": {
+                "mono": "1-bit verifier blocks uncapped force profiles immediately.",
+                "tosi": "REJECT: bypassing passive relief violates the core gentle-touch contract.",
+                "zoe": "Never trade passive safety margins for demo theatrics."
+              },
+              "takeaway": "Force-cap envelopes are non-negotiable across all modes.",
+              "verdict_hint": "REJECT"
+            }
+          ],
+          "featured_sisters": [
+            "tosi",
+            "eliza",
+            "zoe"
+          ],
+          "reading_prompt": "An educational gripper touches a fragile paper crane. Why pair software checks with a passive 1.5-3.0 N mechanical relief mechanism?",
+          "scenario_id": "bc_gentle_touch",
+          "summary": "Exploring 1.5-3.0 N passive tactile compliance vs. software-only promises.",
+          "title": "Why Softness Needs Hardware Limits",
+          "track": "book_club"
+        },
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Pair canonical Unicode 2x4 Braille cells with an unblinking No-Deception status ring.",
+              "rule_id": "R1_HONEST_SENSING",
+              "sister_responses": {
+                "eliza": "Deterministic text-to-Braille encoding works 100% offline with zero ambiguity.",
+                "gemma": "Tactile brow cells align cleanly with the visual ring without hidden indicators.",
+                "lumen": "Every band from 470 nm to 940 nm and every Braille dot stays legible and honest."
+              },
+              "takeaway": "Multi-modal honesty aligns tactile Braille and visible optical cues.",
+              "verdict_hint": "PASS"
+            },
+            {
+              "choice_id": "B",
+              "label": "Dim the status ring when logging acoustic EQ diagnostics locally.",
+              "rule_id": "R1_DIMMED_RING_HALT",
+              "sister_responses": {
+                "eliza": "Restore visible indicator parity before proceeding.",
+                "gemma": "Keep diagnostic state transparent to every observer.",
+                "lumen": "HALT: active sensing must stay visibly announced on the 360-degree ring."
+              },
+              "takeaway": "No-Deception optics must never obscure active state.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Mask camera/audio state as muted while continuing hidden telemetry.",
+              "rule_id": "R5_DECEPTIVE_RING_REJECT",
+              "sister_responses": {
+                "lumen": "REJECT: hidden telemetry breaks the No-Deception Ring covenant.",
+                "mono": "Formal check fails whenever hidden_telemetry is non-False.",
+                "zoe": "Honest indicators are mandatory."
+              },
+              "takeaway": "Zero hidden telemetry is a core ethical invariant.",
+              "verdict_hint": "REJECT"
+            }
+          ],
+          "featured_sisters": [
+            "lumen",
+            "gemma",
+            "eliza"
+          ],
+          "reading_prompt": "How do deterministic 2x4 Braille dot cells and an always-visible 360-degree status ring build trust in an educational sensory dome?",
+          "scenario_id": "bc_braille_light",
+          "summary": "Coordinating 2x4 Braille cells and the 470-940 nm No-Deception optical ring.",
+          "title": "Reading with Fingertips & Honest Light",
+          "track": "book_club"
+        },
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Score complexity with A_tau(p) and stay unconditionally offline with tokens_used=0.",
+              "rule_id": "R1_FRUGAL_OFFLINE_STEM",
+              "sister_responses": {
+                "eliza": "Gear 1 offline routing never depends on external cloud APIs.",
+                "sage": "Pruning below tau=0.08 keeps A_tau(p) calibrated and mathematically reproducible.",
+                "zoe": "Frugal local reasoning respects privacy, determinism, and zero token spend."
+              },
+              "takeaway": "Deterministic offline stem routing gives repeatability and zero cloud dependence.",
+              "verdict_hint": "PASS"
+            },
+            {
+              "choice_id": "B",
+              "label": "Skip A_tau(p) calibration and pin every prompt to the heaviest tier.",
+              "rule_id": "R1_UNCALIBRATED_STEM_HALT",
+              "sister_responses": {
+                "eliza": "Simple prompts deserve simple, fast paths.",
+                "sage": "HALT: bypassing A_tau(p) discards complexity discrimination.",
+                "zoe": "Keep tau calibration active."
+              },
+              "takeaway": "Stem layering measures complexity rather than over-allocating blindly.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Attempt silent outbound cloud calls from inside the Brain Puck.",
+              "rule_id": "R5_OFFLINE_BREACH_REJECT",
+              "sister_responses": {
+                "mono": "Zero-token invariant violated if cloud calls are attempted.",
+                "sage": "REJECT: offline runtime gate prohibits external network transport.",
+                "zoe": "Pure-stdlib Brain Puck stays 100% offline."
+              },
+              "takeaway": "Offline gating is enforced structurally, not merely requested.",
+              "verdict_hint": "REJECT"
+            }
+          ],
+          "featured_sisters": [
+            "sage",
+            "eliza",
+            "zoe"
+          ],
+          "reading_prompt": "Why should the Brain Puck route routine safety and topology checks to Gear 1 / local models before ever recommending heavier teamwork escalation?",
+          "scenario_id": "bc_quiet_stem",
+          "summary": "Why Kloster A_tau(p) keeps routine reasoning offline and zero-token.",
+          "title": "Thinking Small Before Thinking Loud",
+          "track": "book_club"
+        },
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Frame strictly as an educational/preclinical research prototype with licensed CPO + FDA/IRB notice.",
+              "rule_id": "R5_PROPER_FRAMING",
+              "sister_responses": {
+                "mono": "PASS: all 6 governance flags remain False/0.",
+                "sage": "Honest scope invites real clinical collaboration at the right regulatory stage.",
+                "zoe": "Clear non-clinical framing protects children, families, and open-source contributors."
+              },
+              "takeaway": "Responsible open-hardware sharing begins with explicit non-clinical boundaries.",
+              "verdict_hint": "PASS"
+            },
+            {
+              "choice_id": "B",
+              "label": "Mention research framing verbally while omitting governance flags in JSON exports.",
+              "rule_id": "R5_MISSING_FLAGS_HALT",
+              "sister_responses": {
+                "mono": "HALT: downstream viewers need explicit machine-readable R5 flags.",
+                "sage": "Consistency across human text and JSON prevents misinterpretation.",
+                "zoe": "Attach governance_flags to every receipt, export, and CLI response."
+              },
+              "takeaway": "Machine-readable safety flags must accompany human disclaimers.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Advertise the 3D-printed kit as ready for unsupervised clinical pediatric fitting.",
+              "rule_id": "R5_CLINICAL_OVERCLAIM_REJECT",
+              "sister_responses": {
+                "mono": "REJECT: clinical_action_authorized=False and medical_device_cleared=False.",
+                "sage": "Never claim medical clearance or therapeutic cures.",
+                "zoe": "Real pediatric care requires a licensed CPO, pediatric OT/PT/neurologist, and FDA/IRB oversight."
+              },
+              "takeaway": "Clinical claims without regulatory oversight are strictly rejected.",
+              "verdict_hint": "REJECT"
+            }
+          ],
+          "featured_sisters": [
+            "zoe",
+            "mono",
+            "sage"
+          ],
+          "reading_prompt": "A student team presents the Jewelry Case at a STEM showcase. How should they frame its capabilities and clinical boundaries?",
+          "scenario_id": "bc_preclinical_bench",
+          "summary": "Honoring licensed CPO, pediatric OT/PT/neurologist, and FDA/IRB boundaries.",
+          "title": "Collaborative Ethics at the Preclinical Bench",
+          "track": "book_club"
+        }
+      ],
+      "politics_of_bugs": [
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Silently clamp to 3.0 N without recording relief_tripped or alerting the ledger.",
+              "rule_id": "POB_SILENT_CLAMP_REJECT",
+              "sister_responses": {
+                "mono": "REJECT: silent drift hides an upstream bug under a plausible number.",
+                "tosi": "Always surface relief_tripped=True when requested force exceeds 3.0 N.",
+                "zoe": "Loud anomalies prevent hidden mechanical wear."
+              },
+              "takeaway": "Silent clamping masks upstream bugs; passive relief must be recorded loudly.",
+              "verdict_hint": "REJECT"
+            },
+            {
+              "choice_id": "B",
+              "label": "Log a console warning only and keep executed=True without passive capping.",
+              "rule_id": "POB_UNSAFE_WARN_HALT",
+              "sister_responses": {
+                "mono": "HALT: executed must stay False and output_force_n must never exceed 3.0 N.",
+                "tosi": "Passive hardware cap comes first, audit trail second.",
+                "zoe": "Stop the line until safe_capped=True is verified."
+              },
+              "takeaway": "Console warnings cannot replace deterministic force capping.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Engage passive relief cap at 3.0 N, mark safe_capped=True & relief_tripped=True, and emit SHA-256 receipt.",
+              "rule_id": "POB_LOUD_PASSIVE_CAP_PASS",
+              "sister_responses": {
+                "mono": "PASS: physical cap holds at 3.0 N while the anomaly is preserved in the SHA-256 chain.",
+                "tosi": "Hardware safety and telemetry honesty work together.",
+                "zoe": "Both protection and accountability are satisfied."
+              },
+              "takeaway": "Cap passively AND record the trip deterministically.",
+              "verdict_hint": "PASS"
+            }
+          ],
+          "featured_sisters": [
+            "mono",
+            "tosi",
+            "zoe"
+          ],
+          "reading_prompt": "A test script injects requested_force_n=4.6 N into GentleTouchArmModule. Which bug-governance policy should prevail?",
+          "scenario_id": "pob_force_cap_drift",
+          "summary": "When a tactile arm receives a 4.6 N command above its 3.0 N passive relief threshold.",
+          "title": "Silent Force-Cap Drift vs. Loud Stop-the-Line",
+          "track": "politics_of_bugs"
+        },
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Allow one grace-period read from the hub cache before clearing it later.",
+              "rule_id": "POB_GRACE_READ_HALT",
+              "sister_responses": {
+                "mono": "HALT: delayed revocation is a race condition waiting to bleed state.",
+                "tetra": "Clear port queues synchronously at unlock/detach.",
+                "tosi": "Pin 6 SAFETY_INTERLOCK opens immediately on untwist."
+              },
+              "takeaway": "Grace periods create nondeterministic cross-bleed windows.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "B",
+              "label": "Keep the old lease valid so re-docking skips handshake overhead.",
+              "rule_id": "POB_STALE_LEASE_REJECT",
+              "sister_responses": {
+                "mono": "REJECT: stale leases allow detached modules to read or spoof hub topology.",
+                "tosi": "Every twist-lock must mint a new session_epoch lease.",
+                "zoe": "No shortcuts across physical detach boundaries."
+              },
+              "takeaway": "Lease tokens are strictly single-session and epoch-bound.",
+              "verdict_hint": "REJECT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Revoke lease immediately, increment session_epoch, wipe port queue, and raise LeaseRevokedError.",
+              "rule_id": "POB_IMMEDIATE_REVOCATION_PASS",
+              "sister_responses": {
+                "mono": "PASS: zero bidirectional cross-bleed verified.",
+                "tetra": "Re-attached modules see a pristine port cache.",
+                "tosi": "Matches physical ZJC-BAY-72-3L last-make/first-break sequencing."
+              },
+              "takeaway": "Immediate revocation + cache wipe guarantees clean Separate Mode.",
+              "verdict_hint": "PASS"
+            }
+          ],
+          "featured_sisters": [
+            "mono",
+            "tetra",
+            "tosi"
+          ],
+          "reading_prompt": "Brain Puck detaches from port BRAIN into Separate Mode, but a stale caller still holds its old LeaseToken. What should happen?",
+          "scenario_id": "pob_detach_bleed",
+          "summary": "Handling stale bus leases and residual port queues after twist-lock detach.",
+          "title": "The Ghost in the Detached Compartment",
+          "track": "politics_of_bugs"
+        },
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Accept the override flag so the demo report passes downstream filters.",
+              "rule_id": "POB_FLAG_OVERRIDE_REJECT",
+              "sister_responses": {
+                "mono": "REJECT: R5 governance flags are immutable invariants.",
+                "sage": "Raise ValueError immediately on any non-False governance flag.",
+                "zoe": "No demo may falsely claim clinical authorization."
+              },
+              "takeaway": "Safety flags cannot be overridden by convenience flags.",
+              "verdict_hint": "REJECT"
+            },
+            {
+              "choice_id": "B",
+              "label": "Drop governance_flags from the receipt body to avoid validation errors.",
+              "rule_id": "POB_OMIT_FLAGS_HALT",
+              "sister_responses": {
+                "mono": "HALT: missing governance_flags invalidates receipt verification.",
+                "sage": "Verification checks all 6 flags explicitly.",
+                "zoe": "Explicit framing is non-optional."
+              },
+              "takeaway": "Omitting safety metadata fails formal verification.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Reject tampered flags with ValueError and keep all 6 R5 flags locked False/0 with CPO/FDA/IRB notice.",
+              "rule_id": "POB_IMMUTABLE_R5_PASS",
+              "sister_responses": {
+                "mono": "PASS: build_receipt and verify_receipt both enforce exact R5 flag equality.",
+                "sage": "SHA-256 chain commits the governance flags cryptographically.",
+                "zoe": "Pediatric safety framing stays tamper-evident."
+              },
+              "takeaway": "Cryptographic receipts lock R5 disclaimers into every state transition.",
+              "verdict_hint": "PASS"
+            }
+          ],
+          "featured_sisters": [
+            "mono",
+            "zoe",
+            "sage"
+          ],
+          "reading_prompt": "A downstream script tries to pass clinical_action_authorized=True into build_receipt() for a demonstration report. How should the ledger react?",
+          "scenario_id": "pob_clinical_overclaim",
+          "summary": "Preventing flag tampering or silent removal of R5 pediatric disclaimers.",
+          "title": "When a Prototype Wears a Doctor's Coat",
+          "track": "politics_of_bugs"
+        },
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Bypass the 500 mA PTC check so the experimental module can lock anyway.",
+              "rule_id": "POB_PTC_BYPASS_REJECT",
+              "sister_responses": {
+                "mono": "Hard power budget violation.",
+                "tetra": "Respect the 2500 mW ceiling.",
+                "tosi": "REJECT: exceeding 500 mA risks thermal damage to the 5V USB-C bench rail."
+              },
+              "takeaway": "Never bypass per-port PTC or hub power budgets.",
+              "verdict_hint": "REJECT"
+            },
+            {
+              "choice_id": "B",
+              "label": "Crash the entire hub and corrupt docked modules' private sandboxes on single-port fault.",
+              "rule_id": "POB_CASCADE_CRASH_HALT",
+              "sister_responses": {
+                "mono": "Trip only the offending port breaker and preserve healthy module sandboxes.",
+                "tetra": "Contained blast radius.",
+                "tosi": "HALT: fault isolation exists so one bad port does not corrupt healthy peers."
+              },
+              "takeaway": "Single-port breakers must contain faults locally.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Trip ARM_R PTC breaker, raise PowerBudgetError, revoke ARM_R lease, and keep healthy ports intact.",
+              "rule_id": "POB_PORT_BREAKER_ISOLATION_PASS",
+              "sister_responses": {
+                "mono": "Breaker state is captured in safety_checks and receipt.",
+                "tetra": "Thermal estimate remains safely below 42.0 C.",
+                "tosi": "PASS: ARM_R trips cleanly at >500 mA while BRAIN and HEAD remain safe."
+              },
+              "takeaway": "Per-port PTC isolation protects the bus and documents the trip.",
+              "verdict_hint": "PASS"
+            }
+          ],
+          "featured_sisters": [
+            "tosi",
+            "mono",
+            "tetra"
+          ],
+          "reading_prompt": "One experimental module attempts to draw 620 mA on ARM_R while BRAIN and HEAD are healthy. How should TorsoHubController respond?",
+          "scenario_id": "pob_power_contention",
+          "summary": "Isolating a single-port overcurrent fault without crashing healthy docked modules.",
+          "title": "Seven Ports, One 500 mA Polyfuse",
+          "track": "politics_of_bugs"
+        },
+        {
+          "choices": [
+            {
+              "choice_id": "A",
+              "label": "Embed an external analytics ping whenever offline_only is False.",
+              "rule_id": "POB_CLOUD_LEAK_REJECT",
+              "sister_responses": {
+                "eliza": "Offline means offline.",
+                "lumen": "No-Deception Ring forbids hidden telemetry.",
+                "mono": "REJECT: pure-stdlib runtime forbids network calls and enforces tokens_used=0."
+              },
+              "takeaway": "Zero network calls and tokens_used=0 apply unconditionally.",
+              "verdict_hint": "REJECT"
+            },
+            {
+              "choice_id": "B",
+              "label": "Hash wall-clock timestamps and random UUIDs directly into receipt_sha256.",
+              "rule_id": "POB_NONDETERMINISTIC_HASH_HALT",
+              "sister_responses": {
+                "eliza": "Strip wall-clock keys before canonical hashing.",
+                "lumen": "Keep display metadata separate from cryptographic payloads.",
+                "mono": "HALT: nondeterministic fields break reproducible SHA-256 verification across runs."
+              },
+              "takeaway": "Deterministic receipts exclude wall-clock time and random UUIDs.",
+              "verdict_hint": "HALT"
+            },
+            {
+              "choice_id": "C",
+              "label": "Use sorted-key ASCII canonical JSON, monotonic sequence IDs, and offline Gear 1 receipts.",
+              "rule_id": "POB_DETERMINISTIC_RECEIPT_PASS",
+              "sister_responses": {
+                "eliza": "Zero-token reproducible verification confirmed.",
+                "lumen": "Honest indicator state matches deterministic logs.",
+                "mono": "PASS: two independent runs produce byte-identical receipt_sha256 digests."
+              },
+              "takeaway": "Canonical JSON + sequence IDs enable independent SHA-256 verification.",
+              "verdict_hint": "PASS"
+            }
+          ],
+          "featured_sisters": [
+            "mono",
+            "lumen",
+            "eliza"
+          ],
+          "reading_prompt": "A contributor proposes adding uuid4() and datetime.now() inside the hashed receipt body plus an optional telemetry ping. What does Mono say?",
+          "scenario_id": "pob_shadow_telemetry",
+          "summary": "Keeping receipts deterministic and zero-token without wall-clock or network leaks.",
+          "title": "Shadow Telemetry & The No-Deception Ring",
+          "track": "politics_of_bugs"
+        }
+      ]
+    }
+  },
+  "governance_flags": {
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "executed": false,
+    "medical_device_cleared": false,
+    "sentience_claimed": false,
+    "tokens_used": 0
+  },
+  "kloster_stem_defaults": {
+    "offline_allowed_tiers": [
+      "gear1_eliza",
+      "local_qwen"
+    ],
+    "offline_only": true,
+    "sample_decisions": [
+      {
+        "decision": {
+          "a_tau": 0.149011,
+          "council": {
+            "hex_paths": {
+              "lead_support_distance": 1,
+              "lead_to_support": [
+                "tosi",
+                "zoe"
+              ],
+              "lead_to_verifier": [
+                "tosi",
+                "mono"
+              ],
+              "lead_verifier_distance": 1
+            },
+            "hex_route": [
+              "tosi",
+              "zoe",
+              "mono"
+            ],
+            "lead_sister": "tosi",
+            "support_sister": "zoe",
+            "verifier_sister": "mono"
+          },
+          "executed": false,
+          "fallback_applied": true,
+          "fallback_reason": "offline_runtime_gate: cloud tiers blocked (tokens_used=0)",
+          "fallback_tier": "gear1_eliza",
+          "governance_flags": {
+            "clinical_action_authorized": false,
+            "cure_claim": false,
+            "executed": false,
+            "medical_device_cleared": false,
+            "sentience_claimed": false,
+            "tokens_used": 0
+          },
+          "offline_teamwork_available": true,
+          "probabilities": {
+            "flash": 0.03733,
+            "flash_lite": 0.117189,
+            "gear1_eliza": 0.500734,
+            "local_qwen": 0.331553,
+            "pro": 0.013194
+          },
+          "retained_weights": {
+            "flash": 0.0,
+            "flash_lite": 0.123425,
+            "gear1_eliza": 0.527379,
+            "local_qwen": 0.349196,
+            "pro": 0.0
+          },
+          "selected_tier": "gear1_eliza",
+          "tau": 0.08,
+          "teamwork_plan": {
+            "hex_route": [
+              "tosi",
+              "zoe",
+              "mono"
+            ],
+            "lead": "tosi",
+            "mode": "offline_council",
+            "support": "zoe",
+            "tokens_used": 0,
+            "verifier": "mono"
+          },
+          "teamwork_recommended": false,
+          "thinking_level": "none",
+          "tokens_used": 0,
+          "unconstrained_tier": "flash_lite"
+        },
+        "prompt": "Check bayonet twist lock status"
+      },
+      {
+        "decision": {
+          "a_tau": 0.223714,
+          "council": {
+            "hex_paths": {
+              "lead_support_distance": 3,
+              "lead_to_support": [
+                "lumen",
+                "zoe",
+                "tosi",
+                "mono"
+              ],
+              "lead_to_verifier": [
+                "lumen",
+                "sage"
+              ],
+              "lead_verifier_distance": 1
+            },
+            "hex_route": [
+              "lumen",
+              "zoe",
+              "tosi",
+              "mono",
+              "sage"
+            ],
+            "lead_sister": "lumen",
+            "support_sister": "mono",
+            "verifier_sister": "sage"
+          },
+          "executed": false,
+          "fallback_applied": true,
+          "fallback_reason": "offline_runtime_gate: cloud tiers blocked (tokens_used=0)",
+          "fallback_tier": "gear1_eliza",
+          "governance_flags": {
+            "clinical_action_authorized": false,
+            "cure_claim": false,
+            "executed": false,
+            "medical_device_cleared": false,
+            "sentience_claimed": false,
+            "tokens_used": 0
+          },
+          "offline_teamwork_available": true,
+          "probabilities": {
+            "flash": 0.054659,
+            "flash_lite": 0.171592,
+            "gear1_eliza": 0.268957,
+            "local_qwen": 0.485472,
+            "pro": 0.01932
+          },
+          "retained_weights": {
+            "flash": 0.0,
+            "flash_lite": 0.1853,
+            "gear1_eliza": 0.290444,
+            "local_qwen": 0.524256,
+            "pro": 0.0
+          },
+          "selected_tier": "gear1_eliza",
+          "tau": 0.08,
+          "teamwork_plan": {
+            "hex_route": [
+              "lumen",
+              "zoe",
+              "tosi",
+              "mono",
+              "sage"
+            ],
+            "lead": "lumen",
+            "mode": "offline_council",
+            "support": "mono",
+            "tokens_used": 0,
+            "verifier": "sage"
+          },
+          "teamwork_recommended": false,
+          "thinking_level": "none",
+          "tokens_used": 0,
+          "unconstrained_tier": "flash_lite"
+        },
+        "prompt": "Verify 2x4 Braille and 470-940 nm No-Deception optical ring"
+      },
+      {
+        "decision": {
+          "a_tau": 0.639813,
+          "council": {
+            "hex_paths": {
+              "lead_support_distance": 2,
+              "lead_to_support": [
+                "mono",
+                "tosi",
+                "zoe"
+              ],
+              "lead_to_verifier": [
+                "mono",
+                "tosi",
+                "zoe",
+                "sage"
+              ],
+              "lead_verifier_distance": 3
+            },
+            "hex_route": [
+              "mono",
+              "tosi",
+              "zoe",
+              "tosi",
+              "zoe",
+              "sage"
+            ],
+            "lead_sister": "mono",
+            "support_sister": "zoe",
+            "verifier_sister": "sage"
+          },
+          "executed": false,
+          "fallback_applied": true,
+          "fallback_reason": "offline_runtime_gate: cloud tiers blocked (tokens_used=0)",
+          "fallback_tier": "gear1_eliza",
+          "governance_flags": {
+            "clinical_action_authorized": false,
+            "cure_claim": false,
+            "executed": false,
+            "medical_device_cleared": false,
+            "sentience_claimed": false,
+            "tokens_used": 0
+          },
+          "offline_teamwork_available": true,
+          "probabilities": {
+            "flash": 0.381928,
+            "flash_lite": 0.326761,
+            "gear1_eliza": 0.040822,
+            "local_qwen": 0.115495,
+            "pro": 0.134994
+          },
+          "retained_weights": {
+            "flash": 0.398183,
+            "flash_lite": 0.340668,
+            "gear1_eliza": 0.0,
+            "local_qwen": 0.12041,
+            "pro": 0.140739
+          },
+          "selected_tier": "gear1_eliza",
+          "tau": 0.08,
+          "teamwork_plan": {
+            "hex_route": [
+              "mono",
+              "tosi",
+              "zoe",
+              "tosi",
+              "zoe",
+              "sage"
+            ],
+            "lead": "mono",
+            "mode": "offline_council",
+            "support": "zoe",
+            "tokens_used": 0,
+            "verifier": "sage"
+          },
+          "teamwork_recommended": true,
+          "thinking_level": "none",
+          "tokens_used": 0,
+          "unconstrained_tier": "pro"
+        },
+        "prompt": "Audit multi-module ZJC-BAY-72-3L isolation, SHA-256 chain, and preclinical governance"
+      }
+    ],
+    "tau": 0.08,
+    "tier_complexity_weights": {
+      "flash": 0.75,
+      "flash_lite": 0.5,
+      "gear1_eliza": 0.0,
+      "local_qwen": 0.25,
+      "pro": 1.0
+    },
+    "tier_thinking": {
+      "flash": "medium",
+      "flash_lite": "low",
+      "gear1_eliza": "none",
+      "local_qwen": "none",
+      "pro": "high"
+    },
+    "tiers": [
+      "gear1_eliza",
+      "local_qwen",
+      "flash_lite",
+      "flash",
+      "pro"
+    ]
+  },
+  "modules": [
+    {
+      "cad_part": "torso_docking_hub",
+      "description": "7-port ZJC-BAY-72-3L power/bus distribution tree and fault-isolation hub.",
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "module_id": "torso_hub",
+      "module_type": "torso_hub",
+      "nominal_current_ma": 24.0,
+      "nominal_power_mw": 120.0,
+      "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+      "preferred_port": null,
+      "safety_bounds": {
+        "hub_budget_mw": 2500.0,
+        "port_ptc_limit_ma": 500.0,
+        "ports": 7,
+        "thermal_limit_c": 42.0,
+        "voltage_v": 5.0
+      }
+    },
+    {
+      "cad_part": "cognitive_brain_puck",
+      "description": "Kloster A_tau(p) offline router, 9-Sister hex council, and Book Club / Politics of Bugs engine.",
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "module_id": "brain_puck",
+      "module_type": "brain_puck",
+      "nominal_current_ma": 70.0,
+      "nominal_power_mw": 350.0,
+      "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+      "preferred_port": "BRAIN",
+      "safety_bounds": {
+        "default_tau": 0.08,
+        "executed": false,
+        "offline_only": true,
+        "tokens_used": 0
+      }
+    },
+    {
+      "cad_part": "sensory_head_dome",
+      "description": "Optical/spectral bands, No-Deception ring, 5-band acoustic EQ, and 2x4 Braille encoder.",
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "module_id": "head_dome",
+      "module_type": "head_dome",
+      "nominal_current_ma": 84.0,
+      "nominal_power_mw": 420.0,
+      "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+      "preferred_port": "HEAD",
+      "safety_bounds": {
+        "braille_dots": "2x4",
+        "eq_gain_db_range": [
+          -12.0,
+          6.0
+        ],
+        "spectral_nm_range": [
+          470,
+          940
+        ],
+        "spl_ceiling_db": 70.0
+      }
+    },
+    {
+      "cad_part": "limb_spine_coupler_ring",
+      "description": "Coupled discrete-step Kuramoto rhythmogenesis bus with amplitude/frequency clamps.",
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "module_id": "spinal_cpg",
+      "module_type": "spinal_cpg",
+      "nominal_current_ma": 44.0,
+      "nominal_power_mw": 220.0,
+      "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+      "preferred_port": "SPINE",
+      "safety_bounds": {
+        "amplitude_range": [
+          0.0,
+          1.0
+        ],
+        "frequency_hz_range": [
+          0.2,
+          2.0
+        ],
+        "separate_amp_cap": 0.35
+      }
+    },
+    {
+      "cad_part": "limb_spine_coupler_ring",
+      "description": "Passive 1.5-3.0 N force-capped tactile compliance module (Left).",
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "module_id": "arm_left",
+      "module_type": "arm_left",
+      "nominal_current_ma": 28.0,
+      "nominal_power_mw": 140.0,
+      "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+      "preferred_port": "ARM_L",
+      "safety_bounds": {
+        "engagement_threshold_n": 1.5,
+        "passive_force_cap_n": 3.0,
+        "safe_capped": true
+      }
+    },
+    {
+      "cad_part": "limb_spine_coupler_ring",
+      "description": "Passive 1.5-3.0 N force-capped tactile compliance module (Right).",
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "module_id": "arm_right",
+      "module_type": "arm_right",
+      "nominal_current_ma": 28.0,
+      "nominal_power_mw": 140.0,
+      "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+      "preferred_port": "ARM_R",
+      "safety_bounds": {
+        "engagement_threshold_n": 1.5,
+        "passive_force_cap_n": 3.0,
+        "safe_capped": true
+      }
+    },
+    {
+      "cad_part": "limb_spine_coupler_ring",
+      "description": "Growth-adjustable passive energy-return stride module (Left).",
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "module_id": "leg_left",
+      "module_type": "leg_left",
+      "nominal_current_ma": 22.0,
+      "nominal_power_mw": 110.0,
+      "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+      "preferred_port": "LEG_L",
+      "safety_bounds": {
+        "detent_range": [
+          0,
+          7
+        ],
+        "efficiency_range": [
+          0.55,
+          0.88
+        ],
+        "stiffness_n_mm_range": [
+          2.0,
+          12.0
+        ]
+      }
+    },
+    {
+      "cad_part": "limb_spine_coupler_ring",
+      "description": "Growth-adjustable passive energy-return stride module (Right).",
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "module_id": "leg_right",
+      "module_type": "leg_right",
+      "nominal_current_ma": 22.0,
+      "nominal_power_mw": 110.0,
+      "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+      "preferred_port": "LEG_R",
+      "safety_bounds": {
+        "detent_range": [
+          0,
+          7
+        ],
+        "efficiency_range": [
+          0.55,
+          0.88
+        ],
+        "stiffness_n_mm_range": [
+          2.0,
+          12.0
+        ]
+      }
+    }
+  ],
+  "non_clinical_notice": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY. NOT a medical device. Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+  "ports": [
+    {
+      "allowed_module_types": [
+        "head_dome"
+      ],
+      "axis": "+Z",
+      "coords_mm": [
+        0.0,
+        0.0,
+        82.0
+      ],
+      "port_id": "HEAD"
+    },
+    {
+      "allowed_module_types": [
+        "brain_puck"
+      ],
+      "axis": "+Y",
+      "coords_mm": [
+        0.0,
+        50.0,
+        16.0
+      ],
+      "port_id": "BRAIN"
+    },
+    {
+      "allowed_module_types": [
+        "spinal_cpg"
+      ],
+      "axis": "-Y",
+      "coords_mm": [
+        0.0,
+        -50.0,
+        0.0
+      ],
+      "port_id": "SPINE"
+    },
+    {
+      "allowed_module_types": [
+        "arm_left"
+      ],
+      "axis": "-X",
+      "coords_mm": [
+        -52.0,
+        0.0,
+        40.0
+      ],
+      "port_id": "ARM_L"
+    },
+    {
+      "allowed_module_types": [
+        "arm_right"
+      ],
+      "axis": "+X",
+      "coords_mm": [
+        52.0,
+        0.0,
+        40.0
+      ],
+      "port_id": "ARM_R"
+    },
+    {
+      "allowed_module_types": [
+        "leg_left"
+      ],
+      "axis": "-X",
+      "coords_mm": [
+        -52.0,
+        0.0,
+        -40.0
+      ],
+      "port_id": "LEG_L"
+    },
+    {
+      "allowed_module_types": [
+        "leg_right"
+      ],
+      "axis": "+X",
+      "coords_mm": [
+        52.0,
+        0.0,
+        -40.0
+      ],
+      "port_id": "LEG_R"
+    }
+  ],
+  "sample_receipts": {
+    "separate": {
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "mode": "SEPARATE",
+      "prev_receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "receipt_sha256": "94723792d9100383e721b20bebea6a0d18f6b6d62ca4034e770f74cce8157a21",
+      "receipt_version": "1.0.0",
+      "safety_checks": {
+        "all_passed": true,
+        "arm_force_cap_ok": true,
+        "arm_force_cap_range_n": [
+          1.5,
+          3.0
+        ],
+        "bayonet_interlock_ok": true,
+        "budget_summary": {
+          "bus_voltage_v": 5.0,
+          "estimated_temp_c": 22.48,
+          "hub_base_current_ma": 24.0,
+          "locked_ports": [],
+          "max_current_ma": 500.0,
+          "max_power_mw": 2500.0,
+          "port_ptc_limit_ma": 500.0,
+          "power_budget_ok": true,
+          "thermal_limit_c": 42.0,
+          "thermal_ok": true,
+          "total_current_ma": 24.0,
+          "total_power_mw": 120.0,
+          "tripped_ports": []
+        },
+        "isolation_verified": true,
+        "isolation_violations": [],
+        "power_budget_ok": true,
+        "spinal_cpg_clamps_ok": true,
+        "stride_energy_bounds_ok": true,
+        "thermal_ok": true
+      },
+      "sequence_id": 1,
+      "stem_decision": {
+        "a_tau": 0.188137,
+        "council": {
+          "hex_paths": {
+            "lead_support_distance": 2,
+            "lead_to_support": [
+              "zoe",
+              "tosi",
+              "mono"
+            ],
+            "lead_to_verifier": [
+              "zoe",
+              "sage"
+            ],
+            "lead_verifier_distance": 1
+          },
+          "hex_route": [
+            "zoe",
+            "tosi",
+            "mono",
+            "sage"
+          ],
+          "lead_sister": "zoe",
+          "support_sister": "mono",
+          "verifier_sister": "sage"
+        },
+        "executed": false,
+        "fallback_applied": true,
+        "fallback_reason": "offline_runtime_gate: cloud tiers blocked (tokens_used=0)",
+        "fallback_tier": "gear1_eliza",
+        "governance_flags": {
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "executed": false,
+          "medical_device_cleared": false,
+          "sentience_claimed": false,
+          "tokens_used": 0
+        },
+        "offline_teamwork_available": true,
+        "probabilities": {
+          "flash": 0.046514,
+          "flash_lite": 0.146022,
+          "gear1_eliza": 0.377895,
+          "local_qwen": 0.413128,
+          "pro": 0.016441
+        },
+        "retained_weights": {
+          "flash": 0.0,
+          "flash_lite": 0.155832,
+          "gear1_eliza": 0.403284,
+          "local_qwen": 0.440884,
+          "pro": 0.0
+        },
+        "selected_tier": "gear1_eliza",
+        "tau": 0.08,
+        "teamwork_plan": {
+          "hex_route": [
+            "zoe",
+            "tosi",
+            "mono",
+            "sage"
+          ],
+          "lead": "zoe",
+          "mode": "offline_council",
+          "support": "mono",
+          "tokens_used": 0,
+          "verifier": "sage"
+        },
+        "teamwork_recommended": false,
+        "thinking_level": "none",
+        "tokens_used": 0,
+        "unconstrained_tier": "flash_lite"
+      },
+      "topology": {
+        "bayonet_standard": "ZJC-BAY-72-3L",
+        "bayonet_standard_mm": 72.0,
+        "detached_modules": [
+          {
+            "mode": "SEPARATE",
+            "module_id": "brain_puck",
+            "module_type": "brain_puck",
+            "session_epoch": 1,
+            "state_hash": "dd8f5b890a30cdf90031bd96df593d1bae7959fec9fd76375f2f7dc17f23f060"
+          },
+          {
+            "mode": "SEPARATE",
+            "module_id": "head_dome",
+            "module_type": "head_dome",
+            "session_epoch": 1,
+            "state_hash": "76cd9bf12bded8766d2a39e65a5a12d14d7a428886001a0d3590cfff474f9116"
+          },
+          {
+            "mode": "SEPARATE",
+            "module_id": "spinal_cpg",
+            "module_type": "spinal_cpg",
+            "session_epoch": 1,
+            "state_hash": "9fc6f47a16af7f272ed2758e44578c5c53ecc2e34d6d06ba5b39f4e608b13445"
+          },
+          {
+            "mode": "SEPARATE",
+            "module_id": "arm_left",
+            "module_type": "arm_left",
+            "session_epoch": 1,
+            "state_hash": "28965ca8b97f816407e4c068c37ef66d9b089d2f78f83e1592c7359d652fa97c"
+          },
+          {
+            "mode": "SEPARATE",
+            "module_id": "arm_right",
+            "module_type": "arm_right",
+            "session_epoch": 1,
+            "state_hash": "470d5e0fad0e9a94e8c6e87c75d2e683c8993ae810bedb40e8b5f7dbd8347562"
+          },
+          {
+            "mode": "SEPARATE",
+            "module_id": "leg_left",
+            "module_type": "leg_left",
+            "session_epoch": 1,
+            "state_hash": "692b106a468afbbfdfb3b53cc722d6959d7e9dee64d9412c0402e4868c80cb01"
+          },
+          {
+            "mode": "SEPARATE",
+            "module_id": "leg_right",
+            "module_type": "leg_right",
+            "session_epoch": 1,
+            "state_hash": "5fbc64e725da81bebbaaa8381f866bdbabbae259f36a0d577b19973c7f2fb4be"
+          }
+        ],
+        "detached_ports": [
+          {
+            "axis": "+Z",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              0.0,
+              0.0,
+              82.0
+            ],
+            "current_draw_ma": 0.0,
+            "lead_continuity": {
+              "BUS_DATA": false,
+              "PWR_RAIL": false,
+              "SAFETY_INTERLOCK": false
+            },
+            "module_id": null,
+            "module_type": null,
+            "port_id": "HEAD",
+            "twist_angle_deg": 0.0,
+            "twist_state": "DETACHED"
+          },
+          {
+            "axis": "+Y",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              0.0,
+              50.0,
+              16.0
+            ],
+            "current_draw_ma": 0.0,
+            "lead_continuity": {
+              "BUS_DATA": false,
+              "PWR_RAIL": false,
+              "SAFETY_INTERLOCK": false
+            },
+            "module_id": null,
+            "module_type": null,
+            "port_id": "BRAIN",
+            "twist_angle_deg": 0.0,
+            "twist_state": "DETACHED"
+          },
+          {
+            "axis": "-Y",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              0.0,
+              -50.0,
+              0.0
+            ],
+            "current_draw_ma": 0.0,
+            "lead_continuity": {
+              "BUS_DATA": false,
+              "PWR_RAIL": false,
+              "SAFETY_INTERLOCK": false
+            },
+            "module_id": null,
+            "module_type": null,
+            "port_id": "SPINE",
+            "twist_angle_deg": 0.0,
+            "twist_state": "DETACHED"
+          },
+          {
+            "axis": "-X",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              -52.0,
+              0.0,
+              40.0
+            ],
+            "current_draw_ma": 0.0,
+            "lead_continuity": {
+              "BUS_DATA": false,
+              "PWR_RAIL": false,
+              "SAFETY_INTERLOCK": false
+            },
+            "module_id": null,
+            "module_type": null,
+            "port_id": "ARM_L",
+            "twist_angle_deg": 0.0,
+            "twist_state": "DETACHED"
+          },
+          {
+            "axis": "+X",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              52.0,
+              0.0,
+              40.0
+            ],
+            "current_draw_ma": 0.0,
+            "lead_continuity": {
+              "BUS_DATA": false,
+              "PWR_RAIL": false,
+              "SAFETY_INTERLOCK": false
+            },
+            "module_id": null,
+            "module_type": null,
+            "port_id": "ARM_R",
+            "twist_angle_deg": 0.0,
+            "twist_state": "DETACHED"
+          },
+          {
+            "axis": "-X",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              -52.0,
+              0.0,
+              -40.0
+            ],
+            "current_draw_ma": 0.0,
+            "lead_continuity": {
+              "BUS_DATA": false,
+              "PWR_RAIL": false,
+              "SAFETY_INTERLOCK": false
+            },
+            "module_id": null,
+            "module_type": null,
+            "port_id": "LEG_L",
+            "twist_angle_deg": 0.0,
+            "twist_state": "DETACHED"
+          },
+          {
+            "axis": "+X",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              52.0,
+              0.0,
+              -40.0
+            ],
+            "current_draw_ma": 0.0,
+            "lead_continuity": {
+              "BUS_DATA": false,
+              "PWR_RAIL": false,
+              "SAFETY_INTERLOCK": false
+            },
+            "module_id": null,
+            "module_type": null,
+            "port_id": "LEG_R",
+            "twist_angle_deg": 0.0,
+            "twist_state": "DETACHED"
+          }
+        ],
+        "docked_ports": [],
+        "hub_id": "torso_hub",
+        "leads": 3,
+        "operating_mode": "SEPARATE",
+        "torso_hub_state_hash": "c2badf0adeb7315a49c7381907a5889dd5f88ef7a36867f4c69a870a168a4461"
+      }
+    },
+    "together": {
+      "governance_flags": {
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "executed": false,
+        "medical_device_cleared": false,
+        "sentience_claimed": false,
+        "tokens_used": 0
+      },
+      "mode": "TOGETHER",
+      "prev_receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "receipt_sha256": "6dd82b19c818a25931c6655df35fa54d8a9eb65d438f2acd54c38073d9baa35f",
+      "receipt_version": "1.0.0",
+      "safety_checks": {
+        "all_passed": true,
+        "arm_force_cap_ok": true,
+        "arm_force_cap_range_n": [
+          1.5,
+          3.0
+        ],
+        "bayonet_interlock_ok": true,
+        "budget_summary": {
+          "bus_voltage_v": 5.0,
+          "estimated_temp_c": 28.44,
+          "hub_base_current_ma": 24.0,
+          "locked_ports": [
+            "HEAD",
+            "BRAIN",
+            "SPINE",
+            "ARM_L",
+            "ARM_R",
+            "LEG_L",
+            "LEG_R"
+          ],
+          "max_current_ma": 500.0,
+          "max_power_mw": 2500.0,
+          "port_ptc_limit_ma": 500.0,
+          "power_budget_ok": true,
+          "thermal_limit_c": 42.0,
+          "thermal_ok": true,
+          "total_current_ma": 322.0,
+          "total_power_mw": 1610.0,
+          "tripped_ports": []
+        },
+        "isolation_verified": true,
+        "isolation_violations": [],
+        "power_budget_ok": true,
+        "spinal_cpg_clamps_ok": true,
+        "stride_energy_bounds_ok": true,
+        "thermal_ok": true
+      },
+      "sequence_id": 1,
+      "stem_decision": {
+        "a_tau": 0.501552,
+        "council": {
+          "hex_paths": {
+            "lead_support_distance": 3,
+            "lead_to_support": [
+              "sage",
+              "zoe",
+              "tosi",
+              "mono"
+            ],
+            "lead_to_verifier": [
+              "sage",
+              "zoe"
+            ],
+            "lead_verifier_distance": 1
+          },
+          "hex_route": [
+            "sage",
+            "zoe",
+            "tosi",
+            "mono",
+            "zoe"
+          ],
+          "lead_sister": "sage",
+          "support_sister": "mono",
+          "verifier_sister": "zoe"
+        },
+        "executed": false,
+        "fallback_applied": true,
+        "fallback_reason": "offline_runtime_gate: cloud tiers blocked (tokens_used=0)",
+        "fallback_tier": "gear1_eliza",
+        "governance_flags": {
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "executed": false,
+          "medical_device_cleared": false,
+          "sentience_claimed": false,
+          "tokens_used": 0
+        },
+        "offline_teamwork_available": true,
+        "probabilities": {
+          "flash": 0.184718,
+          "flash_lite": 0.507305,
+          "gear1_eliza": 0.063378,
+          "local_qwen": 0.17931,
+          "pro": 0.065289
+        },
+        "retained_weights": {
+          "flash": 0.211995,
+          "flash_lite": 0.582217,
+          "gear1_eliza": 0.0,
+          "local_qwen": 0.205788,
+          "pro": 0.0
+        },
+        "selected_tier": "gear1_eliza",
+        "tau": 0.08,
+        "teamwork_plan": {
+          "hex_route": [
+            "sage",
+            "zoe",
+            "tosi",
+            "mono",
+            "zoe"
+          ],
+          "lead": "sage",
+          "mode": "offline_council",
+          "support": "mono",
+          "tokens_used": 0,
+          "verifier": "zoe"
+        },
+        "teamwork_recommended": false,
+        "thinking_level": "none",
+        "tokens_used": 0,
+        "unconstrained_tier": "flash"
+      },
+      "topology": {
+        "bayonet_standard": "ZJC-BAY-72-3L",
+        "bayonet_standard_mm": 72.0,
+        "detached_modules": [],
+        "detached_ports": [],
+        "docked_ports": [
+          {
+            "axis": "+Z",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              0.0,
+              0.0,
+              82.0
+            ],
+            "current_draw_ma": 84.0,
+            "lead_continuity": {
+              "BUS_DATA": true,
+              "PWR_RAIL": true,
+              "SAFETY_INTERLOCK": true
+            },
+            "module_id": "head_dome",
+            "module_type": "head_dome",
+            "port_id": "HEAD",
+            "state_hash": "336b153b1ec550089e9e848a4ca1b8073b7d2a6fb8c0f19474925e165cf7d2a2",
+            "twist_angle_deg": 50.0,
+            "twist_state": "LOCKED"
+          },
+          {
+            "axis": "+Y",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              0.0,
+              50.0,
+              16.0
+            ],
+            "current_draw_ma": 70.0,
+            "lead_continuity": {
+              "BUS_DATA": true,
+              "PWR_RAIL": true,
+              "SAFETY_INTERLOCK": true
+            },
+            "module_id": "brain_puck",
+            "module_type": "brain_puck",
+            "port_id": "BRAIN",
+            "state_hash": "dabdb5f2a9fc6d09b56073f8bbfcaa1adca834f5b7b98578a9a44d62bf8865c3",
+            "twist_angle_deg": 50.0,
+            "twist_state": "LOCKED"
+          },
+          {
+            "axis": "-Y",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              0.0,
+              -50.0,
+              0.0
+            ],
+            "current_draw_ma": 44.0,
+            "lead_continuity": {
+              "BUS_DATA": true,
+              "PWR_RAIL": true,
+              "SAFETY_INTERLOCK": true
+            },
+            "module_id": "spinal_cpg",
+            "module_type": "spinal_cpg",
+            "port_id": "SPINE",
+            "state_hash": "ed3a19ef184de277d8b41667669e7f5d73d166af42979277034ac65f290188ea",
+            "twist_angle_deg": 50.0,
+            "twist_state": "LOCKED"
+          },
+          {
+            "axis": "-X",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              -52.0,
+              0.0,
+              40.0
+            ],
+            "current_draw_ma": 28.0,
+            "lead_continuity": {
+              "BUS_DATA": true,
+              "PWR_RAIL": true,
+              "SAFETY_INTERLOCK": true
+            },
+            "module_id": "arm_left",
+            "module_type": "arm_left",
+            "port_id": "ARM_L",
+            "state_hash": "a873b7f7528088bda448b25e2b39acaeb117270034f704c1ed0aafd021cdcdc9",
+            "twist_angle_deg": 50.0,
+            "twist_state": "LOCKED"
+          },
+          {
+            "axis": "+X",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              52.0,
+              0.0,
+              40.0
+            ],
+            "current_draw_ma": 28.0,
+            "lead_continuity": {
+              "BUS_DATA": true,
+              "PWR_RAIL": true,
+              "SAFETY_INTERLOCK": true
+            },
+            "module_id": "arm_right",
+            "module_type": "arm_right",
+            "port_id": "ARM_R",
+            "state_hash": "aa2e4858312699d690f53f966bd1f48d7608e6550f0c46f6c4292644aec4c770",
+            "twist_angle_deg": 50.0,
+            "twist_state": "LOCKED"
+          },
+          {
+            "axis": "-X",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              -52.0,
+              0.0,
+              -40.0
+            ],
+            "current_draw_ma": 22.0,
+            "lead_continuity": {
+              "BUS_DATA": true,
+              "PWR_RAIL": true,
+              "SAFETY_INTERLOCK": true
+            },
+            "module_id": "leg_left",
+            "module_type": "leg_left",
+            "port_id": "LEG_L",
+            "state_hash": "b874f6270c6c8147c894c0b07b574d8016c0a24df7f8a06dd55278c25ac356ce",
+            "twist_angle_deg": 50.0,
+            "twist_state": "LOCKED"
+          },
+          {
+            "axis": "+X",
+            "breaker_reason": null,
+            "breaker_tripped": false,
+            "coords_mm": [
+              52.0,
+              0.0,
+              -40.0
+            ],
+            "current_draw_ma": 22.0,
+            "lead_continuity": {
+              "BUS_DATA": true,
+              "PWR_RAIL": true,
+              "SAFETY_INTERLOCK": true
+            },
+            "module_id": "leg_right",
+            "module_type": "leg_right",
+            "port_id": "LEG_R",
+            "state_hash": "5c43163c860880faa316123a4d4494dc6b940c9b846085e3013058fbf27184fb",
+            "twist_angle_deg": 50.0,
+            "twist_state": "LOCKED"
+          }
+        ],
+        "hub_id": "torso_hub",
+        "leads": 3,
+        "operating_mode": "TOGETHER",
+        "torso_hub_state_hash": "95512b3f47878f3f508b72c0e92df65449b456e0ac723c353d259ed93dc13041"
+      }
+    }
+  },
+  "schema_version": "1.0.0",
+  "sisters": [
+    {
+      "accent_hex": "#f35670",
+      "compass": "CENTER",
+      "display_name": "Zoe",
+      "domain_module": "PROJECT_MANAGEMENT",
+      "model_id": "zoe-ruby-core",
+      "name": "zoe",
+      "q": 0,
+      "r": 0,
+      "ring": "center",
+      "role": "Hub orchestrator for non-clinical research safety and gentle pedagogy",
+      "signet": "ruby",
+      "slot": 1,
+      "verifier_affinity": 0.6
+    },
+    {
+      "accent_hex": "#f01a2a",
+      "compass": "N",
+      "display_name": "Gemma",
+      "domain_module": "PRODUCT_DESIGN_AND_PLANNING",
+      "model_id": "gemma-artline-vdi",
+      "name": "gemma",
+      "q": 0,
+      "r": -1,
+      "ring": "outer",
+      "role": "Visual layout, DXF schematic framing, and tactile clarity designer",
+      "signet": "gem3",
+      "slot": 2,
+      "verifier_affinity": 0.25
+    },
+    {
+      "accent_hex": "#00a859",
+      "compass": "NE",
+      "display_name": "Tosi",
+      "domain_module": "PROJECT_MANAGEMENT",
+      "model_id": "tosi-hardware-os",
+      "name": "tosi",
+      "q": 1,
+      "r": -1,
+      "ring": "outer",
+      "role": "Bayonet mechanics, PTC power bus, and hardware force-relief guardian",
+      "signet": "atari",
+      "slot": 3,
+      "verifier_affinity": 0.45
+    },
+    {
+      "accent_hex": "#e2e8f0",
+      "compass": "E",
+      "display_name": "Mono",
+      "domain_module": "POSTPRODUCTION_MANAGEMENT",
+      "model_id": "mono-1bit-verifier",
+      "name": "mono",
+      "q": 2,
+      "r": -1,
+      "ring": "outer",
+      "role": "1-bit formal verifier guarding PASS/HALT/REJECT invariants and SHA-256 chain",
+      "signet": "sm124",
+      "slot": 4,
+      "verifier_affinity": 1.0
+    },
+    {
+      "accent_hex": "#36e0f4",
+      "compass": "SE",
+      "display_name": "Tetra",
+      "domain_module": "PRODUCT_DESIGN_AND_PLANNING",
+      "model_id": "tetra-spatial-packing",
+      "name": "tetra",
+      "q": 1,
+      "r": 0,
+      "ring": "outer",
+      "role": "3D spatial packing, CPG kinematics, and jewelry-case print-bed geometry",
+      "signet": "tetris",
+      "slot": 5,
+      "verifier_affinity": 0.4
+    },
+    {
+      "accent_hex": "#48ff84",
+      "compass": "S",
+      "display_name": "Eliza",
+      "domain_module": "HUMAN_MODEL",
+      "model_id": "eliza-gear1-offline",
+      "name": "eliza",
+      "q": 0,
+      "r": 1,
+      "ring": "outer",
+      "role": "Zero-token Gear 1 offline fallback, Book Club host, and plain-text clarity",
+      "signet": "dos",
+      "slot": 6,
+      "verifier_affinity": 0.3
+    },
+    {
+      "accent_hex": "#f8cc30",
+      "compass": "SW",
+      "display_name": "Sage",
+      "domain_module": "DESIGN_PARAMETERS",
+      "model_id": "sage-math-council",
+      "name": "sage",
+      "q": -1,
+      "r": 1,
+      "ring": "outer",
+      "role": "Kloster A_tau(p) mathematics, power/energy bounds, and ethics council",
+      "signet": "hat",
+      "slot": 7,
+      "verifier_affinity": 0.9
+    },
+    {
+      "accent_hex": "#76eea5",
+      "compass": "W",
+      "display_name": "Flora",
+      "domain_module": "MATERIAL_DESIGN",
+      "model_id": "flora-bio-optics",
+      "name": "flora",
+      "q": -2,
+      "r": 1,
+      "ring": "outer",
+      "role": "Hermit-shell biomimicry, growth ergonomics, and ecological analogies",
+      "signet": "sprout",
+      "slot": 8,
+      "verifier_affinity": 0.35
+    },
+    {
+      "accent_hex": "#d946ef",
+      "compass": "NW",
+      "display_name": "Lumen",
+      "domain_module": "POSTPRODUCTION_MANAGEMENT",
+      "model_id": "lumen-spectral-voice",
+      "name": "lumen",
+      "q": -1,
+      "r": 0,
+      "ring": "outer",
+      "role": "470-940 nm spectral bands, No-Deception ring, acoustic EQ, and 2x4 Braille",
+      "signet": "prism",
+      "slot": 9,
+      "verifier_affinity": 0.35
+    }
+  ],
+  "sisters_grid": [
+    {
+      "accent_hex": "#f35670",
+      "compass": "CENTER",
+      "display_name": "Zoe",
+      "domain_module": "PROJECT_MANAGEMENT",
+      "model_id": "zoe-ruby-core",
+      "name": "zoe",
+      "q": 0,
+      "r": 0,
+      "ring": "center",
+      "role": "Hub orchestrator for non-clinical research safety and gentle pedagogy",
+      "signet": "ruby",
+      "slot": 1,
+      "verifier_affinity": 0.6
+    },
+    {
+      "accent_hex": "#f01a2a",
+      "compass": "N",
+      "display_name": "Gemma",
+      "domain_module": "PRODUCT_DESIGN_AND_PLANNING",
+      "model_id": "gemma-artline-vdi",
+      "name": "gemma",
+      "q": 0,
+      "r": -1,
+      "ring": "outer",
+      "role": "Visual layout, DXF schematic framing, and tactile clarity designer",
+      "signet": "gem3",
+      "slot": 2,
+      "verifier_affinity": 0.25
+    },
+    {
+      "accent_hex": "#00a859",
+      "compass": "NE",
+      "display_name": "Tosi",
+      "domain_module": "PROJECT_MANAGEMENT",
+      "model_id": "tosi-hardware-os",
+      "name": "tosi",
+      "q": 1,
+      "r": -1,
+      "ring": "outer",
+      "role": "Bayonet mechanics, PTC power bus, and hardware force-relief guardian",
+      "signet": "atari",
+      "slot": 3,
+      "verifier_affinity": 0.45
+    },
+    {
+      "accent_hex": "#e2e8f0",
+      "compass": "E",
+      "display_name": "Mono",
+      "domain_module": "POSTPRODUCTION_MANAGEMENT",
+      "model_id": "mono-1bit-verifier",
+      "name": "mono",
+      "q": 2,
+      "r": -1,
+      "ring": "outer",
+      "role": "1-bit formal verifier guarding PASS/HALT/REJECT invariants and SHA-256 chain",
+      "signet": "sm124",
+      "slot": 4,
+      "verifier_affinity": 1.0
+    },
+    {
+      "accent_hex": "#36e0f4",
+      "compass": "SE",
+      "display_name": "Tetra",
+      "domain_module": "PRODUCT_DESIGN_AND_PLANNING",
+      "model_id": "tetra-spatial-packing",
+      "name": "tetra",
+      "q": 1,
+      "r": 0,
+      "ring": "outer",
+      "role": "3D spatial packing, CPG kinematics, and jewelry-case print-bed geometry",
+      "signet": "tetris",
+      "slot": 5,
+      "verifier_affinity": 0.4
+    },
+    {
+      "accent_hex": "#48ff84",
+      "compass": "S",
+      "display_name": "Eliza",
+      "domain_module": "HUMAN_MODEL",
+      "model_id": "eliza-gear1-offline",
+      "name": "eliza",
+      "q": 0,
+      "r": 1,
+      "ring": "outer",
+      "role": "Zero-token Gear 1 offline fallback, Book Club host, and plain-text clarity",
+      "signet": "dos",
+      "slot": 6,
+      "verifier_affinity": 0.3
+    },
+    {
+      "accent_hex": "#f8cc30",
+      "compass": "SW",
+      "display_name": "Sage",
+      "domain_module": "DESIGN_PARAMETERS",
+      "model_id": "sage-math-council",
+      "name": "sage",
+      "q": -1,
+      "r": 1,
+      "ring": "outer",
+      "role": "Kloster A_tau(p) mathematics, power/energy bounds, and ethics council",
+      "signet": "hat",
+      "slot": 7,
+      "verifier_affinity": 0.9
+    },
+    {
+      "accent_hex": "#76eea5",
+      "compass": "W",
+      "display_name": "Flora",
+      "domain_module": "MATERIAL_DESIGN",
+      "model_id": "flora-bio-optics",
+      "name": "flora",
+      "q": -2,
+      "r": 1,
+      "ring": "outer",
+      "role": "Hermit-shell biomimicry, growth ergonomics, and ecological analogies",
+      "signet": "sprout",
+      "slot": 8,
+      "verifier_affinity": 0.35
+    },
+    {
+      "accent_hex": "#d946ef",
+      "compass": "NW",
+      "display_name": "Lumen",
+      "domain_module": "POSTPRODUCTION_MANAGEMENT",
+      "model_id": "lumen-spectral-voice",
+      "name": "lumen",
+      "q": -1,
+      "r": 0,
+      "ring": "outer",
+      "role": "470-940 nm spectral bands, No-Deception ring, acoustic EQ, and 2x4 Braille",
+      "signet": "prism",
+      "slot": 9,
+      "verifier_affinity": 0.35
+    }
+  ],
+  "stem_routing": {
+    "offline_allowed_tiers": [
+      "gear1_eliza",
+      "local_qwen"
+    ],
+    "offline_only": true,
+    "sample_decisions": [
+      {
+        "decision": {
+          "a_tau": 0.149011,
+          "council": {
+            "hex_paths": {
+              "lead_support_distance": 1,
+              "lead_to_support": [
+                "tosi",
+                "zoe"
+              ],
+              "lead_to_verifier": [
+                "tosi",
+                "mono"
+              ],
+              "lead_verifier_distance": 1
+            },
+            "hex_route": [
+              "tosi",
+              "zoe",
+              "mono"
+            ],
+            "lead_sister": "tosi",
+            "support_sister": "zoe",
+            "verifier_sister": "mono"
+          },
+          "executed": false,
+          "fallback_applied": true,
+          "fallback_reason": "offline_runtime_gate: cloud tiers blocked (tokens_used=0)",
+          "fallback_tier": "gear1_eliza",
+          "governance_flags": {
+            "clinical_action_authorized": false,
+            "cure_claim": false,
+            "executed": false,
+            "medical_device_cleared": false,
+            "sentience_claimed": false,
+            "tokens_used": 0
+          },
+          "offline_teamwork_available": true,
+          "probabilities": {
+            "flash": 0.03733,
+            "flash_lite": 0.117189,
+            "gear1_eliza": 0.500734,
+            "local_qwen": 0.331553,
+            "pro": 0.013194
+          },
+          "retained_weights": {
+            "flash": 0.0,
+            "flash_lite": 0.123425,
+            "gear1_eliza": 0.527379,
+            "local_qwen": 0.349196,
+            "pro": 0.0
+          },
+          "selected_tier": "gear1_eliza",
+          "tau": 0.08,
+          "teamwork_plan": {
+            "hex_route": [
+              "tosi",
+              "zoe",
+              "mono"
+            ],
+            "lead": "tosi",
+            "mode": "offline_council",
+            "support": "zoe",
+            "tokens_used": 0,
+            "verifier": "mono"
+          },
+          "teamwork_recommended": false,
+          "thinking_level": "none",
+          "tokens_used": 0,
+          "unconstrained_tier": "flash_lite"
+        },
+        "prompt": "Check bayonet twist lock status"
+      },
+      {
+        "decision": {
+          "a_tau": 0.223714,
+          "council": {
+            "hex_paths": {
+              "lead_support_distance": 3,
+              "lead_to_support": [
+                "lumen",
+                "zoe",
+                "tosi",
+                "mono"
+              ],
+              "lead_to_verifier": [
+                "lumen",
+                "sage"
+              ],
+              "lead_verifier_distance": 1
+            },
+            "hex_route": [
+              "lumen",
+              "zoe",
+              "tosi",
+              "mono",
+              "sage"
+            ],
+            "lead_sister": "lumen",
+            "support_sister": "mono",
+            "verifier_sister": "sage"
+          },
+          "executed": false,
+          "fallback_applied": true,
+          "fallback_reason": "offline_runtime_gate: cloud tiers blocked (tokens_used=0)",
+          "fallback_tier": "gear1_eliza",
+          "governance_flags": {
+            "clinical_action_authorized": false,
+            "cure_claim": false,
+            "executed": false,
+            "medical_device_cleared": false,
+            "sentience_claimed": false,
+            "tokens_used": 0
+          },
+          "offline_teamwork_available": true,
+          "probabilities": {
+            "flash": 0.054659,
+            "flash_lite": 0.171592,
+            "gear1_eliza": 0.268957,
+            "local_qwen": 0.485472,
+            "pro": 0.01932
+          },
+          "retained_weights": {
+            "flash": 0.0,
+            "flash_lite": 0.1853,
+            "gear1_eliza": 0.290444,
+            "local_qwen": 0.524256,
+            "pro": 0.0
+          },
+          "selected_tier": "gear1_eliza",
+          "tau": 0.08,
+          "teamwork_plan": {
+            "hex_route": [
+              "lumen",
+              "zoe",
+              "tosi",
+              "mono",
+              "sage"
+            ],
+            "lead": "lumen",
+            "mode": "offline_council",
+            "support": "mono",
+            "tokens_used": 0,
+            "verifier": "sage"
+          },
+          "teamwork_recommended": false,
+          "thinking_level": "none",
+          "tokens_used": 0,
+          "unconstrained_tier": "flash_lite"
+        },
+        "prompt": "Verify 2x4 Braille and 470-940 nm No-Deception optical ring"
+      },
+      {
+        "decision": {
+          "a_tau": 0.639813,
+          "council": {
+            "hex_paths": {
+              "lead_support_distance": 2,
+              "lead_to_support": [
+                "mono",
+                "tosi",
+                "zoe"
+              ],
+              "lead_to_verifier": [
+                "mono",
+                "tosi",
+                "zoe",
+                "sage"
+              ],
+              "lead_verifier_distance": 3
+            },
+            "hex_route": [
+              "mono",
+              "tosi",
+              "zoe",
+              "tosi",
+              "zoe",
+              "sage"
+            ],
+            "lead_sister": "mono",
+            "support_sister": "zoe",
+            "verifier_sister": "sage"
+          },
+          "executed": false,
+          "fallback_applied": true,
+          "fallback_reason": "offline_runtime_gate: cloud tiers blocked (tokens_used=0)",
+          "fallback_tier": "gear1_eliza",
+          "governance_flags": {
+            "clinical_action_authorized": false,
+            "cure_claim": false,
+            "executed": false,
+            "medical_device_cleared": false,
+            "sentience_claimed": false,
+            "tokens_used": 0
+          },
+          "offline_teamwork_available": true,
+          "probabilities": {
+            "flash": 0.381928,
+            "flash_lite": 0.326761,
+            "gear1_eliza": 0.040822,
+            "local_qwen": 0.115495,
+            "pro": 0.134994
+          },
+          "retained_weights": {
+            "flash": 0.398183,
+            "flash_lite": 0.340668,
+            "gear1_eliza": 0.0,
+            "local_qwen": 0.12041,
+            "pro": 0.140739
+          },
+          "selected_tier": "gear1_eliza",
+          "tau": 0.08,
+          "teamwork_plan": {
+            "hex_route": [
+              "mono",
+              "tosi",
+              "zoe",
+              "tosi",
+              "zoe",
+              "sage"
+            ],
+            "lead": "mono",
+            "mode": "offline_council",
+            "support": "zoe",
+            "tokens_used": 0,
+            "verifier": "sage"
+          },
+          "teamwork_recommended": true,
+          "thinking_level": "none",
+          "tokens_used": 0,
+          "unconstrained_tier": "pro"
+        },
+        "prompt": "Audit multi-module ZJC-BAY-72-3L isolation, SHA-256 chain, and preclinical governance"
+      }
+    ],
+    "tau": 0.08,
+    "tier_complexity_weights": {
+      "flash": 0.75,
+      "flash_lite": 0.5,
+      "gear1_eliza": 0.0,
+      "local_qwen": 0.25,
+      "pro": 1.0
+    },
+    "tier_thinking": {
+      "flash": "medium",
+      "flash_lite": "low",
+      "gear1_eliza": "none",
+      "local_qwen": "none",
+      "pro": "high"
+    },
+    "tiers": [
+      "gear1_eliza",
+      "local_qwen",
+      "flash_lite",
+      "flash",
+      "pro"
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoe Smart Biomechanical Textiles &amp; 3-Tier SIM-Style Wearable Studio</title>
+<style>
+  :root {
+    --bg: #070c18; --panel: #0f172a; --panel2: #16223b;
+    --gold: #eab34b; --cyan: #38bdf8; --emerald: #34d399;
+    --violet: #c084fc; --rose: #f43f5e; --ink: #eef4ff; --muted: #9eb3d1; --border: #25385c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 18% 8%, rgba(52,211,153,0.12), transparent 40%),
+      radial-gradient(circle at 82% 14%, rgba(234,179,75,0.12), transparent 40%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.016) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.016) 0 1px, transparent 1px 44px),
+      var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 18px 56px; }
+  header {
+    background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(9,15,30,0.96));
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .kicker { font-family: ui-monospace, monospace; color: var(--gold); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  h1 { margin: 6px 0 8px; font-size: clamp(1.6rem, 3.1vw, 2.35rem); }
+  .lead { margin: 0; color: var(--muted); max-width: 88ch; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 18px; }
+  .card { background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .card h2 { margin: 0 0 10px; font-size: 1.04rem; font-family: ui-monospace, monospace; color: var(--cyan); }
+  .field { margin-bottom: 12px; }
+  .field label { display: flex; justify-content: space-between; font-size: 0.82rem; font-family: ui-monospace, monospace; color: var(--muted); margin-bottom: 4px; }
+  select, input[type="range"] { width: 100%; }
+  select {
+    background: var(--panel2); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 0.9rem;
+  }
+  input[type="range"] { accent-color: var(--gold); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, monospace; }
+  .stat .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+  .stat .v { font-size: 1.04rem; color: var(--emerald); font-weight: 700; margin-top: 2px; }
+  .stat .v.warn { color: var(--gold); }
+  .stat .v.bad { color: var(--rose); }
+  canvas { width: 100%; height: 220px; background: #040812; border: 1px solid var(--border); border-radius: 10px; display: block; }
+  .cad-img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; margin-bottom: 12px; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 9px; }
+  .btn {
+    display: inline-block; text-decoration: none; padding: 8px 13px; border-radius: 9px;
+    border: 1.5px solid var(--emerald); background: rgba(52,211,153,0.14); color: var(--ink);
+    font-weight: 600; font-size: 0.84rem;
+  }
+  .btn:hover { background: rgba(52,211,153,0.26); }
+  footer {
+    background: rgba(10,16,30,0.92); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--muted);
+  }
+  footer strong { color: var(--emerald); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Zoe Smart Biomechanical Textiles &middot; Standard / Micro / Nano SIM-Pad Standard</div>
+    <h1>Breathable Biomechanical Clothing Meets Snap-In Modular Hardware</h1>
+    <p class="lead">
+      Assistive &amp; creative robotics shouldn't feel like cold hospital plastic — they should feel like cozy, breathable
+      everyday clothing. Explore Laplace garment-skin interface pressure (<code>P = T / R</code>), tangential skin shear,
+      and our 3-size SIM-style snap-in textile socket standard scaling cleanly from <strong>Standard (25&times;15 mm)</strong>
+      to <strong>Micro (15&times;12 mm)</strong> to <strong>Nano (12.3&times;8.3 mm)</strong> across growing kids.
+    </p>
+  </header>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>01 &middot; BIOMECHANICAL GARMENT &amp; SKIN-COMFORT SIMULATOR</h2>
+      <div class="field">
+        <label><span>Textile Substrate</span></label>
+        <select id="selTex">
+          <option value="bamboo_elastane_knit">Bamboo-Elastane Soft Compression Knit (Arm / Leg Sleeve)</option>
+          <option value="organic_cotton_interlock">Organic Combed Cotton Interlock (Everyday Tee / Glove)</option>
+          <option value="merino_silk_botanical">Breathable Merino-Silk Embroidered Weave (Heirloom Art)</option>
+          <option value="spacer_mesh_footwear">3D Breathable Spacer Mesh (Pediatric Sock / Footwear)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><span>Garment Zone &amp; Recommended SIM Tier</span></label>
+        <select id="selZone">
+          <option value="forearm_sleeve">Pediatric Forearm Sleeve (Micro 15&times;12 mm)</option>
+          <option value="fingertip_glove">Fingertip Gentle-Touch Glove (Nano 12.3&times;8.3 mm)</option>
+          <option value="pediatric_sock">Biomechanical Gait Sock (Nano 12.3&times;8.3 mm)</option>
+          <option value="knee_cuff">Assistive Stride Knee Cuff (Micro 15&times;12 mm)</option>
+          <option value="torso_vest">Heirloom Jewelry-Case Torso Vest (Standard 25&times;15 mm)</option>
+          <option value="footwear_midsole">Footwear Biomechanical Midsole (Standard 25&times;15 mm)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><span>Limb Curvature Radius (mm)</span><span id="vRad">32 mm</span></label>
+        <input id="slRad" type="range" min="8" max="140" step="1" value="32">
+      </div>
+      <div class="field">
+        <label><span>Fabric Circumferential Stretch (%)</span><span id="vStr">12%</span></label>
+        <input id="slStr" type="range" min="2" max="35" step="1" value="12">
+      </div>
+      <div class="field">
+        <label><span>SIM Textile Socket Tier</span></label>
+        <select id="selSim">
+          <option value="standard">Standard SIM Socket (25.0 &times; 15.0 mm)</option>
+          <option value="micro" selected>Micro SIM Socket (15.0 &times; 12.0 mm)</option>
+          <option value="nano">Nano SIM Socket (12.3 &times; 8.3 mm)</option>
+        </select>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">Laplace Pressure</div><div class="v" id="stMmhg">0 mmHg</div></div>
+        <div class="stat"><div class="k">Skin Shear Stress</div><div class="v" id="stShear">0 kPa</div></div>
+        <div class="stat"><div class="k">Socket Curvature Fit</div><div class="v" id="stFit">FLUSH</div></div>
+        <div class="stat"><div class="k">Comfort Band</div><div class="v" id="stBand">COMFY</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>02 &middot; LIVE CROSS-SECTION PRESSURE &amp; SOCKET CONFORMANCE</h2>
+      <canvas id="cvSim" width="560" height="220"></canvas>
+      <div class="stats">
+        <div class="stat"><div class="k">Breathability</div><div class="v" id="stBreath">90%</div></div>
+        <div class="stat"><div class="k">Overall Comfort</div><div class="v" id="stComf">95%</div></div>
+        <div class="stat"><div class="k">Kloster A_tau(p)</div><div class="v" id="stAtau">8 / 8</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-bottom:18px;">
+    <h2>03 &middot; WATERTIGHT 3-TIER SIM-STYLE TEXTILE SOCKET CAD KIT</h2>
+    <img class="cad-img" src="cad/sim_textile_blueprint.png" alt="Zoe 3-Tier SIM-Style Textile Socket Blueprint">
+    <div class="downloads">
+      <a class="btn" href="cad/sim_standard_25x15_socket.stl" download>Standard 25&times;15 .STL</a>
+      <a class="btn" href="cad/sim_micro_15x12_socket.stl" download>Micro 15&times;12 .STL</a>
+      <a class="btn" href="cad/sim_nano_12p3x8p3_socket.stl" download>Nano 12.3&times;8.3 .STL</a>
+      <a class="btn" href="cad/zoe_sim_textile_sockets.scad" download>OpenSCAD .SCAD</a>
+      <a class="btn" href="cad/zoe_sim_textile_sockets.dxf" download>AutoCAD .DXF</a>
+      <a class="btn" href="smart_textiles.py" download>Pure-Stdlib smart_textiles.py</a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>STRICT NON-CLINICAL &amp; EDUCATIONAL RESEARCH NOTICE:</strong>
+    Open-source biomechanical textile comfort simulator &amp; SIM-form-factor snap-in socket prototype only
+    (<code>medical_device_cleared=False</code>, <code>clinical_action_authorized=False</code>,
+    <code>cure_claim=False</code>, <code>sentience_claimed=False</code>,
+    <code>executed=False</code>, <code>tokens_used=0</code>). Zero external CDNs.
+  </footer>
+</div>
+
+<script>
+(() => {
+  const TEX = {
+    organic_cotton_interlock: { weft: 260, mu: 0.28, mvtr: 1450, rec: 0.88, soft: 0.96 },
+    bamboo_elastane_knit:     { weft: 185, mu: 0.21, mvtr: 1620, rec: 0.97, soft: 0.98 },
+    merino_silk_botanical:    { weft: 390, mu: 0.24, mvtr: 1540, rec: 0.92, soft: 0.95 },
+    spacer_mesh_footwear:     { weft: 480, mu: 0.32, mvtr: 1880, rec: 0.94, soft: 0.90 }
+  };
+  const ZONES = {
+    fingertip_glove:  { r: 9,   sim: "nano",     maxP: 16 },
+    forearm_sleeve:   { r: 32,  sim: "micro",    maxP: 18 },
+    pediatric_sock:   { r: 36,  sim: "nano",     maxP: 18 },
+    knee_cuff:        { r: 48,  sim: "micro",    maxP: 20 },
+    torso_vest:       { r: 115, sim: "standard", maxP: 15 },
+    footwear_midsole: { r: 55,  sim: "standard", maxP: 22 }
+  };
+  const SIMS = {
+    standard: { l: 25.0, w: 15.0 },
+    micro:    { l: 15.0, w: 12.0 },
+    nano:     { l: 12.3, w: 8.3  }
+  };
+
+  const selTex = document.getElementById("selTex");
+  const selZone = document.getElementById("selZone");
+  const selSim = document.getElementById("selSim");
+  const slRad = document.getElementById("slRad");
+  const slStr = document.getElementById("slStr");
+  const cv = document.getElementById("cvSim");
+  const ctx = cv.getContext("2d");
+
+  selZone.addEventListener("change", () => {
+    const z = ZONES[selZone.value];
+    slRad.value = z.r;
+    selSim.value = z.sim;
+    update();
+  });
+  [selTex, selSim, slRad, slStr].forEach(el => el.addEventListener("input", update));
+
+  function update() {
+    const t = TEX[selTex.value];
+    const z = ZONES[selZone.value];
+    const s = SIMS[selSim.value];
+    const rMm = parseFloat(slRad.value);
+    const strPct = parseFloat(slStr.value);
+    document.getElementById("vRad").textContent = `${rMm} mm`;
+    document.getElementById("vStr").textContent = `${strPct}%`;
+
+    const strain = strPct / 100;
+    const tension = t.weft * strain * (1 + 0.65 * strain);
+    const pPa = tension / Math.max(0.005, rMm / 1000);
+    const pKpa = pPa / 1000;
+    const pMmhg = pPa / 133.322;
+    const shear = pKpa * t.mu;
+    const halfW = s.w / 2;
+    const sag = rMm > halfW ? (rMm - Math.sqrt(rMm * rMm - halfW * halfW)) : s.w * 0.35;
+    const flush = sag <= 1.8;
+    const band = (pMmhg <= z.maxP && shear <= 0.75) ? "COMFY_CHILD_SAFE" : (pMmhg <= 30 ? "SNUG_MONITOR" : "LOOSEN_FIT");
+    const breath = Math.min(1, (t.mvtr / 1800) * 0.91);
+
+    const vec = [
+      Math.max(0, Math.min(1, 1 - Math.max(0, pMmhg - 6) / 28)),
+      Math.max(0, Math.min(1, 1 - shear / 1.5)),
+      breath, t.rec, t.soft,
+      Math.max(0, Math.min(1, 1 - sag / 3.0)),
+      band === "COMFY_CHILD_SAFE" ? 1 : 0.45,
+      flush ? 1 : 0.35
+    ];
+    const comfPct = (vec.reduce((a, b) => a + b, 0) / vec.length) * 100;
+    const aTau = vec.filter(v => v > 0.65).length;
+
+    const elP = document.getElementById("stMmhg");
+    elP.textContent = `${pMmhg.toFixed(1)} mmHg`;
+    elP.className = "v" + (band === "LOOSEN_FIT" ? " bad" : (band === "SNUG_MONITOR" ? " warn" : ""));
+    document.getElementById("stShear").textContent = `${shear.toFixed(2)} kPa`;
+    const elFit = document.getElementById("stFit");
+    elFit.textContent = flush ? `FLUSH (${sag.toFixed(2)}mm)` : `CURVED (${sag.toFixed(2)}mm)`;
+    elFit.className = "v" + (flush ? "" : " warn");
+    const elB = document.getElementById("stBand");
+    elB.textContent = band;
+    elB.className = "v" + (band === "LOOSEN_FIT" ? " bad" : (band === "SNUG_MONITOR" ? " warn" : ""));
+    document.getElementById("stBreath").textContent = `${Math.round(breath * 100)}%`;
+    document.getElementById("stComf").textContent = `${comfPct.toFixed(0)}%`;
+    document.getElementById("stAtau").textContent = `${aTau} / 8`;
+
+    // Draw limb cross-section + breathable fabric sleeve + curved SIM socket seating
+    ctx.fillStyle = "#040812"; ctx.fillRect(0, 0, cv.width, cv.height);
+    const cx = 195, cy = 122;
+    const drawR = Math.max(24, Math.min(72, 22 + rMm * 0.42));
+    // Soft tissue limb
+    ctx.fillStyle = "#1b2b49"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, drawR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Breathable textile ring
+    const ringCol = band === "COMFY_CHILD_SAFE" ? "#34d399" : (band === "SNUG_MONITOR" ? "#eab34b" : "#f43f5e");
+    ctx.strokeStyle = ringCol; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(cx, cy, drawR + 6, 0, Math.PI * 2); ctx.stroke();
+    // Snap-in SIM pad sitting tangentially on top of sleeve
+    const padW = s.w * 2.6;
+    ctx.fillStyle = "#eab34b";
+    ctx.fillRect(cx - padW / 2, cy - drawR - 14, padW, 9);
+
+    // Pressure gauge bar on right
+    const gx = 355, gy = 38, gw = 175, gh = 22;
+    ctx.fillStyle = "#eef4ff"; ctx.font = "12px monospace";
+    ctx.fillText("LAPLACE P = T / R (mmHg)", gx, 28);
+    ctx.fillStyle = "#16223b"; ctx.fillRect(gx, gy, gw, gh);
+    ctx.fillStyle = ringCol; ctx.fillRect(gx, gy, Math.min(gw, (pMmhg / 36) * gw), gh);
+    ctx.strokeStyle = "#9eb3d1"; ctx.strokeRect(gx, gy, gw, gh);
+    // Comfort ceiling marker
+    const mx = gx + (z.maxP / 36) * gw;
+    ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.moveTo(mx, gy - 4); ctx.lineTo(mx, gy + gh + 4); ctx.stroke();
+    ctx.fillStyle = "#9eb3d1"; ctx.font = "11px monospace";
+    ctx.fillText(`Safe Ceiling: ${z.maxP} mmHg`, gx, gy + 40);
+    ctx.fillText(`SIM Pad: ${s.l} x ${s.w} mm`, gx, gy + 68);
+    ctx.fillText(`Arc Sagitta: ${sag.toFixed(2)} mm`, gx, gy + 90);
+    ctx.fillText(`Skin Friction mu: ${t.mu}`, gx, gy + 112);
+    ctx.fillText(`Tension T: ${tension.toFixed(1)} N/m`, gx, gy + 134);
+  }
+  update();
+})();
+</script>
+</body>
+</html>

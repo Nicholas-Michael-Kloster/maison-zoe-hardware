@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "project": "zoe-jewelry-case",
+  "standard": "ZJC-BAY-72-3L",
+  "bus_standard": "ZJC-BUS-6",
+  "units": "mm",
+  "fdm_layer_mm": 0.2,
+  "fdm_nozzle_mm": 0.4,
+  "bed_envelope_mm": [220.0, 220.0, 220.0],
+  "governance_flags": {
+    "medical_device_cleared": false,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "sentience_claimed": false,
+    "executed": false,
+    "tokens_used": 0
+  },
+  "r5_safety": {
+    "framing": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY",
+    "clinical_oversight_notice": "Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+    "safety_flags": {
+      "medical_device_cleared": false,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "sentience_claimed": false,
+      "executed": false,
+      "tokens_used": 0
+    }
+  },
+  "bayonet_standard": {
+    "collar_od_mm": 72.0,
+    "pocket_id_mm": 66.0,
+    "lug_od_mm": 65.2,
+    "throat_id_mm": 58.6,
+    "spigot_od_mm": 58.0,
+    "bore_id_mm": 48.0,
+    "insertion_depth_mm": 12.0,
+    "lip_thickness_mm": 3.6,
+    "groove_height_mm": 4.2,
+    "lug_thickness_mm": 3.6,
+    "min_wall_mm": 2.4,
+    "twist_cw_deg": 50.0,
+    "hard_stop_deg": 72.0,
+    "detent_deg": 50.0,
+    "detent_radius_mm": 1.2,
+    "detent_interference_mm": 0.5,
+    "wave_washer_mm": 1.0,
+    "lugs": [
+      {"center_deg": 0.0, "male_span_deg": 40.0, "female_slot_span_deg": 46.0},
+      {"center_deg": 120.0, "male_span_deg": 30.0, "female_slot_span_deg": 36.0},
+      {"center_deg": 240.0, "male_span_deg": 30.0, "female_slot_span_deg": 36.0}
+    ],
+    "bus_6": {
+      "pcd_mm": 53.0,
+      "pitch_radius_mm": 26.5,
+      "pogo_angles_deg": [50.0, 110.0, 170.0, 230.0, 290.0, 350.0],
+      "pad_angles_deg": [100.0, 160.0, 220.0, 280.0, 340.0, 40.0],
+      "pinout": [
+        "GND (First-Make)",
+        "VBUS_5V (Last-Make, 500mA PTC)",
+        "BUS_TX",
+        "BUS_RX",
+        "MOD_ID",
+        "SAFETY_INTERLOCK"
+      ]
+    }
+  },
+  "torso_hub": {
+    "body_mm": [96.0, 92.0, 160.0],
+    "body_bounds_mm": {
+      "x": [-48.0, 48.0],
+      "y": [-46.0, 46.0],
+      "z": [-82.0, 78.0]
+    },
+    "corner_chamfer_xy_mm": 8.0,
+    "plenum_mm": [56.0, 56.0, 140.0],
+    "plenum_chamfer_xy_mm": 2.0,
+    "boss_height_mm": 4.0,
+    "outer_bbox_mm": [104.0, 100.0, 164.0]
+  },
+  "torso_ports": {
+    "HEAD": {"pos_mm": [0.0, 0.0, 82.0], "normal": [0.0, 0.0, 1.0], "allowed_module": "head_dome", "boss_height_mm": 4.0},
+    "BRAIN": {"pos_mm": [0.0, 50.0, 16.0], "normal": [0.0, 1.0, 0.0], "allowed_module": "brain_puck", "boss_height_mm": 4.0},
+    "SPINE": {"pos_mm": [0.0, -50.0, 0.0], "normal": [0.0, -1.0, 0.0], "allowed_module": "spinal_cpg", "boss_height_mm": 4.0},
+    "ARM_L": {"pos_mm": [-52.0, 0.0, 40.0], "normal": [-1.0, 0.0, 0.0], "allowed_module": "arm_left", "boss_height_mm": 4.0},
+    "ARM_R": {"pos_mm": [52.0, 0.0, 40.0], "normal": [1.0, 0.0, 0.0], "allowed_module": "arm_right", "boss_height_mm": 4.0},
+    "LEG_L": {"pos_mm": [-52.0, 0.0, -40.0], "normal": [-1.0, 0.0, 0.0], "allowed_module": "leg_left", "boss_height_mm": 4.0},
+    "LEG_R": {"pos_mm": [52.0, 0.0, -40.0], "normal": [1.0, 0.0, 0.0], "allowed_module": "leg_right", "boss_height_mm": 4.0}
+  },
+  "tray_packing": {
+    "tray_outer_mm": [216.0, 216.0, 108.0],
+    "lid_outer_mm": [216.0, 216.0, 32.0],
+    "wall_outer_mm": 3.0,
+    "floor_mm": 3.0,
+    "divider_mm": 2.4,
+    "divider_top_z_mm": 100.0,
+    "internal_cavity_mm": [210.0, 210.0, 105.0],
+    "tray_cavity_rim_od_mm": 210.0,
+    "lid_skirt_od_mm": 209.3,
+    "lid_skirt_wall_mm": 2.4,
+    "lid_skirt_drop_mm": 3.5,
+    "lid_skirt_clearance_mm": 0.35,
+    "hinge_x_centers_mm": [48.0, 168.0],
+    "hinge_bore_mm": 3.4,
+    "bays": [
+      {
+        "bay_id": "BAY_1",
+        "label": "Torso Hub Bay",
+        "row": "lower",
+        "x_range_mm": [3.0, 168.4],
+        "y_range_mm": [3.0, 108.4],
+        "inner_mm": [165.4, 105.4, 105.0],
+        "part_name": "torso_docking_hub",
+        "qty": 1,
+        "packed_orientation": "flat (164x104x100 mm)",
+        "packed_dims_mm": [164.0, 104.0, 100.0],
+        "clearance_mm": [1.4, 1.4, 5.0]
+      },
+      {
+        "bay_id": "BAY_2",
+        "label": "Single Coupler Bay",
+        "row": "lower",
+        "x_range_mm": [170.8, 213.0],
+        "y_range_mm": [3.0, 108.4],
+        "inner_mm": [42.2, 105.4, 105.0],
+        "part_name": "limb_spine_coupler_ring",
+        "qty": 1,
+        "packed_orientation": "on edge (24x72x72 mm)",
+        "packed_dims_mm": [24.0, 72.0, 72.0],
+        "clearance_mm": [18.2, 33.4, 33.0]
+      },
+      {
+        "bay_id": "BAY_3",
+        "label": "Sensory Head Dome Bay",
+        "row": "upper",
+        "x_range_mm": [3.0, 78.5],
+        "y_range_mm": [110.8, 213.0],
+        "inner_mm": [75.5, 102.2, 105.0],
+        "usable_y_clear_of_hinge_mm": 98.2,
+        "part_name": "sensory_head_dome",
+        "qty": 1,
+        "packed_orientation": "upright (74x74x64 mm)",
+        "packed_dims_mm": [74.0, 74.0, 64.0],
+        "clearance_mm": [1.5, 24.2, 41.0]
+      },
+      {
+        "bay_id": "BAY_4",
+        "label": "Cognitive Brain Puck Bay",
+        "row": "upper",
+        "x_range_mm": [80.9, 126.9],
+        "y_range_mm": [110.8, 213.0],
+        "inner_mm": [46.0, 102.2, 105.0],
+        "usable_y_clear_of_hinge_mm": 98.2,
+        "part_name": "cognitive_brain_puck",
+        "qty": 1,
+        "packed_orientation": "on edge (44x74x74 mm)",
+        "packed_dims_mm": [44.0, 74.0, 74.0],
+        "clearance_mm": [2.0, 24.2, 31.0]
+      },
+      {
+        "bay_id": "BAY_5",
+        "label": "4x Coupler Stack Bay",
+        "row": "upper",
+        "x_range_mm": [129.3, 213.0],
+        "y_range_mm": [110.8, 213.0],
+        "inner_mm": [83.7, 102.2, 105.0],
+        "usable_y_clear_of_hinge_mm": 98.2,
+        "part_name": "limb_spine_coupler_ring",
+        "qty": 4,
+        "packed_orientation": "4x flat stack (72x72x96 mm)",
+        "packed_dims_mm": [72.0, 72.0, 96.0],
+        "clearance_mm": [11.7, 26.2, 9.0]
+      }
+    ]
+  },
+  "parts": [
+    {
+      "name": "jewelry_case_tray",
+      "display_name": "Heirloom Jewelry-Case Organizer Tray",
+      "stl_path": "cad/stl/jewelry_case_tray.stl",
+      "scad_path": "cad/scad/jewelry_case_tray.scad",
+      "nominal_bbox_mm": [216.0, 216.0, 108.0],
+      "print_qty": 1,
+      "tray_bay": "CASE_BASE",
+      "material": "PETG / PLA+",
+      "est_filament_g": 195.0,
+      "color_hex": "#3B6E8C"
+    },
+    {
+      "name": "jewelry_case_lid",
+      "display_name": "Heirloom Jewelry-Case Hinged Lid",
+      "stl_path": "cad/stl/jewelry_case_lid.stl",
+      "scad_path": "cad/scad/jewelry_case_lid.scad",
+      "nominal_bbox_mm": [216.0, 216.0, 32.0],
+      "print_qty": 1,
+      "tray_bay": "CASE_LID",
+      "material": "PETG / PLA+",
+      "est_filament_g": 75.0,
+      "color_hex": "#5A8FA8"
+    },
+    {
+      "name": "torso_docking_hub",
+      "display_name": "Universal 72 mm 7-Port Torso Docking Hub",
+      "stl_path": "cad/stl/torso_docking_hub.stl",
+      "scad_path": "cad/scad/torso_docking_hub.scad",
+      "nominal_bbox_mm": [104.0, 100.0, 164.0],
+      "print_qty": 1,
+      "tray_bay": "BAY_1",
+      "material": "PETG",
+      "est_filament_g": 145.0,
+      "color_hex": "#2D7D6F"
+    },
+    {
+      "name": "cognitive_brain_puck",
+      "display_name": "Detachable Cognitive Brain Puck Enclosure",
+      "stl_path": "cad/stl/cognitive_brain_puck.stl",
+      "scad_path": "cad/scad/cognitive_brain_puck.scad",
+      "nominal_bbox_mm": [74.0, 74.0, 44.0],
+      "print_qty": 1,
+      "tray_bay": "BAY_4",
+      "material": "PETG",
+      "est_filament_g": 38.0,
+      "color_hex": "#9B59B6"
+    },
+    {
+      "name": "sensory_head_dome",
+      "display_name": "Sensory Head Dome Shell (Stereo + 2x4 Braille)",
+      "stl_path": "cad/stl/sensory_head_dome.stl",
+      "scad_path": "cad/scad/sensory_head_dome.scad",
+      "nominal_bbox_mm": [74.0, 74.0, 64.0],
+      "print_qty": 1,
+      "tray_bay": "BAY_3",
+      "material": "PETG",
+      "est_filament_g": 48.0,
+      "color_hex": "#D97706"
+    },
+    {
+      "name": "limb_spine_coupler_ring",
+      "display_name": "Standardized Limb/Spine Bayonet Coupler Ring",
+      "stl_path": "cad/stl/limb_spine_coupler_ring.stl",
+      "scad_path": "cad/scad/limb_spine_coupler_ring.scad",
+      "nominal_bbox_mm": [72.0, 72.0, 24.0],
+      "print_qty": 5,
+      "tray_bay": "BAY_2 + BAY_5",
+      "material": "PETG",
+      "est_filament_g": 18.0,
+      "color_hex": "#4B5563"
+    }
+  ]
+}

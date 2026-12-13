@@ -1,0 +1,19 @@
+item_id,category,part_name,spec_or_material,qty,unit,est_unit_cost_usd,est_subtotal_usd,notes
+P01,Printed,jewelry_case_tray,PETG / PLA+ (195 g),1,pcs,4.30,4.30,216x216x108 mm 5-bay organizer tray
+P02,Printed,jewelry_case_lid,PETG / PLA+ (75 g),1,pcs,1.65,1.65,216x216x32 mm lid with 3.5 mm locating skirt
+P03,Printed,torso_docking_hub,PETG (145 g),1,pcs,3.20,3.20,104x100x164 mm 7-port ZJC-BAY-72-3L hub
+P04,Printed,cognitive_brain_puck,PETG (38 g),1,pcs,0.85,0.85,74x74x44 mm 9-petal hermit-shell puck
+P05,Printed,sensory_head_dome,PETG (48 g),1,pcs,1.05,1.05,74x74x64 mm stereo + acoustic + 2x4 Braille
+P06,Printed,limb_spine_coupler_ring,PETG (18 g ea = 90 g),5,pcs,0.40,2.00,72x72x24 mm Spine + Arm L/R + Leg L/R
+H01,Fastener,M3x20 mm SHCS Hinge Pin,SS304 DIN 912,2,pcs,0.15,0.30,Coaxial flush rear tray/lid hinge pins
+H02,Fastener,M3 Nylon Locknut,SS304 DIN 985,2,pcs,0.08,0.16,Captive hinge pin retention
+H03,Fastener,M3x10 mm SHCS Flange Bolt,SS304 DIN 912,20,pcs,0.09,1.80,4x per limb/spine coupler flange (PCD 38 mm)
+H04,Fastener,M3x5x4 mm Heat-Set Insert,Brass Knurled,20,pcs,0.12,2.40,Distal module interface mounting
+H05,Compliance,Wave-Washer Anti-Rattle Shim,TPU-95A / Silicone 60x52x1.0,6,pcs,0.35,2.10,Preloads 0.60 mm axial lug clearance
+H06,Latch,N52 Alignment Magnet,NdFeB 6x2 mm Disc,12,pcs,0.18,2.16,Optional front lid latch assist
+E01,Electrical,Spring Pogo Pin (ZJC-BUS-6),Gold-plated 1.5 mm x 2.0 mm stroke,42,pcs,0.25,10.50,7 ports x 6 pins on R=26.5 mm ring
+E02,Electrical,Bayonet Contact Pad,Copper/Brass 5x3 mm,30,pcs,0.10,3.00,5 modules x 6 recessed pads (GND First-Make)
+E03,Electrical,USB-C 5V Bench Power Breakout,5V <= 500 mA PTC Polyfuse,1,pcs,3.50,3.50,Strict R5 educational bench power cap
+E04,Electrical,Silicone Hookup Wire Harness,26 AWG 6-Color Stranded,3.0,m,0.80,2.40,Internal Ø48 mm plenum bus routing
+META-R5,Safety,Research Framing,"Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY",0,flag,0.00,0.00,"Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims."
+META-FLAGS,Safety,Governance Flags,5V <= 500 mA PTC Limit,0,flag,0.00,0.00,medical_device_cleared=False; clinical_action_authorized=False; cure_claim=False; sentience_claimed=False; executed=False; tokens_used=0

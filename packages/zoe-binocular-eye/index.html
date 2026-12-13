@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoe Binocular Co-Learning Eye Pair — Cross-Eye Gap Filling &amp; Bilateral Balance</title>
+<style>
+  :root {
+    --bg: #070c18;
+    --panel: #0f172a;
+    --panel2: #16223b;
+    --gold: #eab34b;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --violet: #c084fc;
+    --rose: #f43f5e;
+    --ink: #eef4ff;
+    --muted: #9eb3d1;
+    --border: #25385c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 16% 10%, rgba(56,189,248,0.12), transparent 40%),
+      radial-gradient(circle at 84% 12%, rgba(52,211,153,0.12), transparent 40%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.016) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.016) 0 1px, transparent 1px 44px),
+      var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 18px 56px; }
+  header {
+    background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(9,15,30,0.96));
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--gold);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h1 { margin: 6px 0 8px; font-size: clamp(1.6rem, 3.1vw, 2.35rem); }
+  .lead { margin: 0 0 14px; color: var(--muted); max-width: 88ch; }
+  .preset-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+  button.preset {
+    cursor: pointer;
+    border: 1.5px solid var(--cyan);
+    background: rgba(56,189,248,0.12);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 9px 14px;
+    border-radius: 10px;
+  }
+  button.preset:hover { background: rgba(56,189,248,0.24); }
+  button.preset.active { border-color: var(--gold); background: rgba(234,179,75,0.22); }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-family: ui-monospace, monospace;
+    color: var(--cyan);
+  }
+  canvas {
+    width: 100%;
+    height: 210px;
+    display: block;
+    background: #040812;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-family: ui-monospace, monospace;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); }
+  .balance-track {
+    height: 18px;
+    border-radius: 999px;
+    background: #060b16;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    margin: 10px 0 8px;
+  }
+  .bal-l { background: linear-gradient(90deg, #0ea5e9, #38bdf8); transition: width 0.15s ease; }
+  .bal-r { background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.15s ease; }
+  .readout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .stat {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-family: ui-monospace, monospace;
+  }
+  .stat .k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+  .stat .v { font-size: 0.96rem; color: var(--emerald); font-weight: 700; margin-top: 2px; }
+  .cad-img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: block;
+    margin-bottom: 12px;
+  }
+  .downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1.5px solid var(--emerald);
+    background: rgba(52,211,153,0.14);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .btn:hover { background: rgba(52,211,153,0.26); }
+  footer {
+    margin-top: 16px;
+    background: rgba(10,16,30,0.92);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  footer strong { color: var(--emerald); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Zoe Binocular Co-Learning Eye Pair &middot; Bilateral Balance &middot; Cross-Eye Gap Filling</div>
+    <h1>An Eye That Learns How to Be an Eye From Its Partner</h1>
+    <p class="lead">
+      Just like your left leg and right leg keep each other balanced, Zoe's twin binocular eyes monitor each other's
+      live availability, shift load smoothly across blind spots or glare, and let the healthier eye teach a newly
+      plugged-in or degraded partner eye its alignment, gain, and contrast online — falling back to micro-parallax
+      depth whenever one eye goes completely offline.
+    </p>
+    <div class="preset-bar">
+      <button class="preset active" data-mode="balanced" type="button">Both Eyes Balanced (Stereo)</button>
+      <button class="preset" data-mode="teach_right" type="button">New Uncalibrated Right Eye (Watch Left Teach It!)</button>
+      <button class="preset" data-mode="blind_spots" type="button">Glare &amp; Blind Spots (Cross-Eye Gap Filling)</button>
+      <button class="preset" data-mode="solo_right" type="button">Left Eye Offline 0% (Right Solo Micro-Parallax)</button>
+    </div>
+  </header>
+
+  <div class="grid-3">
+    <section class="card">
+      <h2>LEFT EYE (E_L) RAW VIEW</h2>
+      <canvas id="cvLeft" width="320" height="210"></canvas>
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>Left Availability</span><span id="vAvL">1.00</span></label>
+          <input id="slAvL" type="range" min="0" max="1" step="0.01" value="1.00">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>RIGHT EYE (E_R) RAW &rarr; LEARNED</h2>
+      <canvas id="cvRight" width="320" height="210"></canvas>
+      <div class="controls">
+        <div class="ctrl">
+          <label><span>Right Availability</span><span id="vAvR">1.00</span></label>
+          <input id="slAvR" type="range" min="0" max="1" step="0.01" value="1.00">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>FUSED &amp; GAP-FILLED BINOCULAR VISION</h2>
+      <canvas id="cvFused" width="320" height="210"></canvas>
+      <div class="balance-track" title="Left vs Right Eye Load Balance">
+        <div class="bal-l" id="barL" style="width:50%"></div>
+        <div class="bal-r" id="barR" style="width:50%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:monospace;font-size:0.75rem;color:#9eb3d1;">
+        <span id="txtBalL">Left Load: 50%</span>
+        <span id="txtBalR">Right Load: 50%</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>LIVE EYE-TO-EYE LEARNING CURVE (RMSE &rarr; 0) + BCI RASTER</h2>
+      <canvas id="cvLearn" width="560" height="210"></canvas>
+      <div class="readout">
+        <div class="stat"><div class="k">Depth Mode</div><div class="v" id="stDepth">BINOCULAR_STEREO</div></div>
+        <div class="stat"><div class="k">Right Learned Gain</div><div class="v" id="stGain">1.00x</div></div>
+        <div class="stat"><div class="k">Calibration RMSE</div><div class="v" id="stRmse">0.000</div></div>
+        <div class="stat"><div class="k">Kloster A_tau(p)</div><div class="v" id="stAtau">24 / 32 ch</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>EASILY-FORMED TWIN BINOCULAR POD (54 MM IPD)</h2>
+      <img class="cad-img" src="cad/binocular_pod_blueprint.png" alt="Zoe Easily-Formed Twin Binocular Optical Pod Blueprint">
+      <div class="downloads">
+        <a class="btn" href="cad/zoe_binocular_pod.stl" download>Download Watertight .STL</a>
+        <a class="btn" href="cad/zoe_binocular_pod.scad" download>Download OpenSCAD .SCAD</a>
+        <a class="btn" href="cad/zoe_binocular_pod.dxf" download>Download AutoCAD .DXF</a>
+        <a class="btn" href="binocular_eye.py" download>Download Pure-Stdlib binocular_eye.py</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <strong>STRICT BENCHTOP &amp; NON-CLINICAL RESEARCH NOTICE:</strong>
+    Open-source educational binocular vision, co-learning, and BCI signal-encoding prototype only
+    (<code>medical_device_cleared=False</code>, <code>neural_implant_interface_cleared=False</code>,
+    <code>clinical_action_authorized=False</code>, <code>sentience_claimed=False</code>,
+    <code>executed=False</code>, <code>tokens_used=0</code>). Zero external CDNs.
+  </footer>
+</div>
+
+<script>
+(() => {
+  const cvL = document.getElementById("cvLeft"), ctxL = cvL.getContext("2d");
+  const cvR = document.getElementById("cvRight"), ctxR = cvR.getContext("2d");
+  const cvF = document.getElementById("cvFused"), ctxF = cvF.getContext("2d");
+  const cvLearn = document.getElementById("cvLearn"), ctxLearn = cvLearn.getContext("2d");
+  const slAvL = document.getElementById("slAvL"), slAvR = document.getElementById("slAvR");
+
+  let mode = "balanced";
+  let t = 0;
+  // Right eye online learnable gain & shift state
+  let trueRightGain = 1.0, trueRightShift = 0;
+  let learnedGain = 1.0, learnedShift = 0;
+  let rmseHistory = [];
+
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll("button.preset").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+    rmseHistory = [];
+    if (m === "balanced") {
+      slAvL.value = 1.0; slAvR.value = 1.0;
+      trueRightGain = 1.0; trueRightShift = 0; learnedGain = 1.0; learnedShift = 0;
+    } else if (m === "teach_right") {
+      slAvL.value = 1.0; slAvR.value = 0.85;
+      trueRightGain = 0.38; trueRightShift = 28; // Newly swapped, dim & misaligned!
+      learnedGain = 1.0; learnedShift = 0;
+    } else if (m === "blind_spots") {
+      slAvL.value = 0.72; slAvR.value = 0.76;
+      trueRightGain = 1.0; trueRightShift = 0; learnedGain = 1.0; learnedShift = 0;
+    } else if (m === "solo_right") {
+      slAvL.value = 0.0; slAvR.value = 1.0;
+      trueRightGain = 1.0; trueRightShift = 0; learnedGain = 1.0; learnedShift = 0;
+    }
+  }
+  document.querySelectorAll("button.preset").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+
+  function drawScene(ctx, w, h, opts) {
+    ctx.fillStyle = "#040812";
+    ctx.fillRect(0, 0, w, h);
+    const av = opts.avail;
+    if (av <= 0.02) {
+      ctx.fillStyle = "#f43f5e"; ctx.font = "13px monospace";
+      ctx.fillText("EYE OFFLINE (0% AVAIL)", 68, h / 2 - 4);
+      ctx.fillStyle = "#9eb3d1"; ctx.fillText("Partner eye carrying 100% load", 42, h / 2 + 18);
+      return;
+    }
+    const g = opts.gain;
+    const dx = opts.shiftX;
+    // Ocean horizon + friendly whale / glowing orbital target
+    const sky = Math.round(36 * g * av);
+    ctx.fillStyle = `rgb(${Math.round(14 * g)}, ${sky}, ${Math.round(78 * g * av)})`;
+    ctx.fillRect(0, 0, w, h * 0.56);
+    ctx.fillStyle = `rgb(${Math.round(8 * g)}, ${Math.round(24 * g * av)}, ${Math.round(52 * g * av)})`;
+    ctx.fillRect(0, h * 0.56, w, h * 0.44);
+
+    // Moving glowing whale-horizon silhouette
+    const bx = w * 0.5 + Math.sin(t * 0.9) * 58 + dx;
+    const by = h * 0.52 + Math.cos(t * 0.7) * 18;
+    const bright = Math.min(255, Math.round(235 * g * av));
+    ctx.fillStyle = `rgb(${Math.round(56 * g)}, ${Math.min(255, Math.round(189 * g))}, ${bright})`;
+    ctx.beginPath(); ctx.ellipse(bx, by, 44, 22, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(bx + 36, by); ctx.lineTo(bx + 62, by - 16); ctx.lineTo(bx + 62, by + 16); ctx.closePath(); ctx.fill();
+    // Sun / beacon landmark
+    ctx.fillStyle = `rgb(${Math.min(255, Math.round(234 * g))}, ${Math.min(255, Math.round(179 * g))}, ${Math.round(75 * g)})`;
+    ctx.beginPath(); ctx.arc(72 + dx, 54, 18, 0, Math.PI * 2); ctx.fill();
+
+    // Optional blind-spot / glare occlusion patch
+    if (opts.occludeBox) {
+      const [ox, oy, ow, oh] = opts.occludeBox;
+      ctx.fillStyle = "rgba(18, 22, 34, 0.94)";
+      ctx.fillRect(ox, oy, ow, oh);
+      ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 2;
+      ctx.strokeRect(ox, oy, ow, oh);
+      ctx.fillStyle = "#f43f5e"; ctx.font = "11px monospace";
+      ctx.fillText("OCCLUDED GAP", ox + 8, oy + oh / 2);
+    }
+  }
+
+  function tick() {
+    t += 0.028;
+    const avL = parseFloat(slAvL.value);
+    const avR = parseFloat(slAvR.value);
+    document.getElementById("vAvL").textContent = avL.toFixed(2);
+    document.getElementById("vAvR").textContent = avR.toFixed(2);
+
+    // Online Eye-to-Eye Teaching: Left eye teaches Right eye its true inverse gain & alignment shift!
+    if (avL > 0.2 && avR > 0.2) {
+      const targetInvGain = 1.0 / Math.max(0.15, trueRightGain);
+      learnedGain += 0.035 * avL * (targetInvGain - learnedGain);
+      learnedShift += 0.05 * avL * (-trueRightShift - learnedShift);
+    }
+
+    const effRightGain = trueRightGain * learnedGain;
+    const effRightShift = trueRightShift + learnedShift;
+    const rmse = Math.min(1, Math.abs(1 - effRightGain) * 0.55 + Math.abs(effRightShift) / 60);
+    rmseHistory.push(rmse);
+    if (rmseHistory.length > 140) rmseHistory.shift();
+
+    const occL = mode === "blind_spots" ? [14, 24, 120, 150] : null;
+    const occR = mode === "blind_spots" ? [196, 60, 110, 128] : null;
+
+    drawScene(ctxL, cvL.width, cvL.height, { avail: avL, gain: 1.0, shiftX: 0, occludeBox: occL });
+    drawScene(ctxR, cvR.width, cvR.height, { avail: avR, gain: effRightGain, shiftX: effRightShift, occludeBox: occR });
+
+    // Fused Binocular View: Seamless Gap Filling + Solo Micro-Parallax when 1 eye is 0%!
+    const microParallax = (avL < 0.05 || avR < 0.05) ? Math.sin(t * 2.4) * 5 : 0;
+    const fusedAvail = Math.max(avL, avR);
+    drawScene(ctxF, cvF.width, cvF.height, { avail: fusedAvail, gain: 1.0, shiftX: microParallax, occludeBox: null });
+    if (mode === "blind_spots") {
+      ctxF.strokeStyle = "#34d399"; ctxF.lineWidth = 2; ctxF.setLineDash([5, 4]);
+      ctxF.strokeRect(14, 24, 120, 150);
+      ctxF.strokeRect(196, 60, 110, 128);
+      ctxF.setLineDash([]);
+      ctxF.fillStyle = "#34d399"; ctxF.font = "11px monospace";
+      ctxF.fillText("FILLED BY R", 24, 42);
+      ctxF.fillText("FILLED BY L", 206, 78);
+    } else if (avL < 0.05 && avR > 0.1) {
+      ctxF.fillStyle = "#eab34b"; ctxF.font = "11px monospace";
+      ctxF.fillText("SOLO RIGHT + MICRO-PARALLAX DEPTH", 14, 20);
+    }
+
+    // Bilateral Balance Bar
+    const tot = avL + avR;
+    const wL = tot > 0.001 ? Math.round((avL / tot) * 100) : 50;
+    const wR = 100 - wL;
+    document.getElementById("barL").style.width = `${wL}%`;
+    document.getElementById("barR").style.width = `${wR}%`;
+    document.getElementById("txtBalL").textContent = `Left Load: ${wL}%`;
+    document.getElementById("txtBalR").textContent = `Right Load: ${wR}%`;
+
+    // Learning Curve + BCI Spikes Canvas
+    ctxLearn.fillStyle = "#040812";
+    ctxLearn.fillRect(0, 0, cvLearn.width, cvLearn.height);
+    ctxLearn.strokeStyle = "#1e2e4c"; ctxLearn.lineWidth = 1;
+    for (let gy = 30; gy < 190; gy += 40) {
+      ctxLearn.beginPath(); ctxLearn.moveTo(16, gy); ctxLearn.lineTo(544, gy); ctxLearn.stroke();
+    }
+    ctxLearn.strokeStyle = "#34d399"; ctxLearn.lineWidth = 3;
+    ctxLearn.beginPath();
+    rmseHistory.forEach((v, i) => {
+      const x = 18 + (i / 140) * 524;
+      const y = 182 - Math.min(1, v) * 145;
+      if (i === 0) ctxLearn.moveTo(x, y); else ctxLearn.lineTo(x, y);
+    });
+    ctxLearn.stroke();
+    ctxLearn.fillStyle = "#eab34b"; ctxLearn.font = "12px monospace";
+    ctxLearn.fillText("Cross-Eye Calibration Error (RMSE -> 0.000 as Partner Teaches)", 18, 22);
+
+    const depthMode = (avL >= 0.25 && avR >= 0.25) ? "BINOCULAR_STEREO" : (fusedAvail > 0.1 ? "MONOCULAR_PARALLAX" : "ACOUSTIC_FALLBACK");
+    const aTau = Math.round(14 + fusedAvail * 14 + (avL >= 0.25 && avR >= 0.25 ? 4 : 0));
+    document.getElementById("stDepth").textContent = depthMode;
+    document.getElementById("stGain").textContent = `${learnedGain.toFixed(2)}x`;
+    document.getElementById("stRmse").textContent = rmse.toFixed(3);
+    document.getElementById("stAtau").textContent = `${aTau} / 32 ch`;
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

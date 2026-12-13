@@ -1,0 +1,32 @@
+{
+  "name": "zoe_binocular_pod",
+  "topology": {
+    "file": "zoe_binocular_pod.stl",
+    "triangles": 780,
+    "volume_cm3": 91.83,
+    "bbox_mm": [
+      108.0,
+      44.0,
+      34.0
+    ],
+    "ipd_baseline_mm": 54.0,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "degenerate_tris": 0,
+    "watertight_manifold": true
+  },
+  "files": [
+    "zoe_binocular_pod.stl",
+    "zoe_binocular_pod.scad",
+    "zoe_binocular_pod.dxf",
+    "binocular_pod_blueprint.png"
+  ],
+  "safety": {
+    "medical_device_cleared": false,
+    "neural_implant_interface_cleared": false,
+    "clinical_action_authorized": false,
+    "sentience_claimed": false,
+    "executed": false,
+    "tokens_used": 0
+  }
+}

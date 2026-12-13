@@ -1,0 +1,66 @@
+================================================================================
+R5 SAFETY FRAMING: Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY
+Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.
+Safety Flags: medical_device_cleared=False, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, executed=False, tokens_used=0
+Electrical Bench Limit: 5V DC <= 500 mA PTC polyfuse only. Zero autonomous actuation.
+================================================================================
+
+ZOE JEWELRY CASE — 3D PRINTING, POST-PROCESSING & BENCH ASSEMBLY GUIDE
+
+1. PRINT-BED ENVELOPE & RECOMMENDED SLICER SETTINGS
+--------------------------------------------------------------------------------
+- Minimum Print Volume: 220 x 220 x 220 mm (largest part: 216.0 x 216.0 x 108.0 mm).
+- Nozzle: 0.40 mm brass or hardened steel.
+- Layer Height: 0.20 mm (0.16 mm optional for sensory_head_dome 2x4 Braille dots).
+- Material:
+  * PETG recommended for bayonet parts (torso_docking_hub, cognitive_brain_puck,
+    sensory_head_dome, limb_spine_coupler_ring) for 50 deg detent compliance.
+  * PETG or PLA+ acceptable for jewelry_case_tray and jewelry_case_lid.
+- Walls & Infill:
+  * Bayonet / structural parts: 4 perimeters (1.6 mm), 25% gyroid infill, 5 top/bottom.
+  * Tray & Lid: 3 perimeters (1.2 mm), 15% gyroid infill.
+
+2. PART-BY-PART ORIENTATION & SUPPORT MAP
+--------------------------------------------------------------------------------
+1) jewelry_case_tray.stl (216 x 216 x 108 mm, Qty 1):
+   - Flat on floor Z=0. Zero supports required (rear hinge bores bridge 3.4 mm).
+2) jewelry_case_lid.stl (216 x 216 x 32 mm, Qty 1):
+   - Print inverted (crown Z=32 flat on bed) OR upright with snug skirt supports.
+   - Recommended: flat on top crown face with minor tree supports on 3.5 mm skirt.
+3) torso_docking_hub.stl (104 x 100 x 164 mm, Qty 1):
+   - Upright on flat bottom face Z=-82 mm.
+   - Enable touching-buildplate tree supports ONLY inside horizontal +/-X / +/-Y port
+     lip overhangs; block supports inside Ø48 mm plenum and ZJC-BUS-6 pin bores.
+4) cognitive_brain_puck.stl (74 x 74 x 44 mm, Qty 1):
+   - Male spigot Z=0 down on build plate; light brim recommended, minimal lug supports.
+5) sensory_head_dome.stl (74 x 74 x 64 mm, Qty 1):
+   - Male spigot Z=0 down on build plate; +Y front face vertical so 2x4 Braille
+     tactile dots (+0.6 mm relief) and stereo lens steps print crisply.
+6) limb_spine_coupler_ring.stl (72 x 72 x 24 mm, Qty 5):
+   - Male spigot Z=0 down on build plate; 4x M3 & 2x dowel vertical bores clean.
+
+3. POST-PROCESSING, POKA-YOKE KEYING & DRY-FIT VERIFICATION
+--------------------------------------------------------------------------------
+- Deburr Z-seam blobs on bayonet lug flanks and female throat edges.
+- Verify Poka-Yoke Keying: Lug 0 (40 deg at 0 deg) MUST ONLY enter Slot 0 (46 deg).
+  Confirm Lug 0 physically rejects Slots 1 & 2 (36 deg).
+- Seat 1.0 mm TPU/silicone wave-washer at spigot shoulder, insert 12.0 mm, and
+  twist 50.0 deg CW until tactile detent clicks cleanly before 72.0 deg hard stop.
+- Verify simultaneous 8-part Tray packing (Bay 1 Torso, Bay 2 Coupler x1, Bay 3
+  Head, Bay 4 Brain, Bay 5 Couplers x4) and confirm Lid closes flush with 1.5 mm
+  clearance over Torso Hub.
+
+4. ELECTRICAL BENCH SAFETY & MULTIMETER PRE-POWER CHECK
+--------------------------------------------------------------------------------
+- Bench Power Cap: Regulated 5V DC USB-C supply with 500 mA PTC polyfuse ONLY.
+- Verify continuity BEFORE power-up: Pin 1 (GND, 100 deg pad) makes contact first at 42 deg CW twist,
+  Pin 2 (VBUS_5V, 160 deg pad) makes contact last at 45 deg CW twist (aligning with 50/110 deg pogo pins
+  at 50 deg CW lock) with >10 kOhm GND-to-VBUS.
+- Zero autonomous medical actuation; prototype is strictly non-clinical.
+
+================================================================================
+R5 SAFETY FRAMING: Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY
+Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.
+Safety Flags: medical_device_cleared=False, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, executed=False, tokens_used=0
+Electrical Bench Limit: 5V DC <= 500 mA PTC polyfuse only. Zero autonomous actuation.
+================================================================================

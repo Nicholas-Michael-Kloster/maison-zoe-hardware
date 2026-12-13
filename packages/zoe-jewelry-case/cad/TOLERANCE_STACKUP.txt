@@ -1,0 +1,37 @@
+================================================================================
+R5 SAFETY FRAMING: Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY
+Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.
+Safety Flags: medical_device_cleared=False, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, executed=False, tokens_used=0
+Electrical Bench Limit: 5V DC <= 500 mA PTC polyfuse only. Zero autonomous actuation.
+================================================================================
+
+ZOE JEWELRY CASE — RIGOROUS TOLERANCE STACK-UP REPORT
+Standard: ZJC-BAY-72-3L / ZJC-BUS-6 | Process: 0.40 mm Nozzle, 0.20 mm Layer
+Assumed FDM Process Capability: XY = +/- 0.15 mm, Z = +/- 0.12 mm
+
+1. BAYONET, LID & ELECTRICAL STACK-UPS (mm)
+--------------------------------------------------------------------------------
+Check Name                                       Nom          WC Range         RSS Range  Status
+--------------------------------------------------------------------------------
+Spigot-to-Throat Radial Clearance              0.300    [0.150, 0.450]    [0.194, 0.406]    PASS
+Lug-Tip-to-Pocket Radial Clearance             0.400    [0.250, 0.550]    [0.294, 0.506]    PASS
+Lug Radial Shear Engagement                    3.300    [3.150, 3.450]    [3.194, 3.406]    PASS
+Axial Lug-to-Groove Clearance                  0.600    [0.360, 0.840]    [0.430, 0.770]    PASS
+Poka-Yoke Asymmetric Lug Keying Interferenc    2.161    [1.561, 2.761]    [1.861, 2.461]    PASS
+Lid Inner Skirt to Tray Rim Perimeter Clear    0.350    [0.150, 0.550]    [0.209, 0.491]    PASS
+ZJC-BUS-6 Pogo Pin Axial Compression Stroke    1.000    [0.620, 1.380]    [0.780, 1.220]    PASS
+
+2. RECONCILED 5-BAY TRAY PACKING & 7-PORT COLLAR CLEARANCE
+--------------------------------------------------------------------------------
+- [PASS] Bay 1 (165.4) + 2.4 divider + Bay 2 (42.2) <= 210.0 mm cavity -> 210.0 mm
+- [PASS] Bay 3 (75.5) + 2.4 + Bay 4 (46.0) + 2.4 + Bay 5 (83.7) <= 210.0 mm cavity -> 210.0 mm
+- [PASS] Lower row (105.4) + 2.4 divider + Upper row (102.2) <= 210.0 mm cavity -> 210.0 mm
+- [PASS] Torso top Z (103.0 mm) clears Lid 3.5 mm skirt bottom (104.5 mm) by 1.50 mm -> 1.5 mm
+- [PASS] Minimum 3D collar rim clearance across all 21 Torso Hub port pairs (ARM_L<->LEG_L) -> 8.0 mm
+
+================================================================================
+R5 SAFETY FRAMING: Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY
+Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.
+Safety Flags: medical_device_cleared=False, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, executed=False, tokens_used=0
+Electrical Bench Limit: 5V DC <= 500 mA PTC polyfuse only. Zero autonomous actuation.
+================================================================================

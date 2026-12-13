@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoe Gentle Stride - Interactive 3D CAD Viewer (Zero-CDN WebGL)</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#070c18; --panel:#0f172a; --panel2:#16223b; --gold:#eab34b; --cyan:#38bdf8; --emerald:#34d399; --rose:#f43f5e; --ink:#eef4ff; --muted:#9eb3d1; --border:#25385c; }
+  * { box-sizing:border-box; }
+  html, body { max-width:100%; overflow-x:hidden; }
+  body { margin:0; background:radial-gradient(circle at 18% 8%, rgba(56,189,248,0.12), transparent 42%), var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.45; }
+  .wrap { max-width:1280px; margin:0 auto; padding:18px 14px 42px; }
+  .r5-top { background:rgba(127,29,29,0.28); border:1.5px solid #f87171; border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:0.84rem; }
+  .r5-top strong { color:#fecaca; }
+  header { background:var(--panel); border:2px solid var(--gold); border-radius:14px; padding:16px 20px; margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  .kicker { font-family:ui-monospace,monospace; color:var(--gold); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; }
+  h1 { margin:4px 0; font-size:clamp(1.25rem,2.6vw,1.8rem); }
+  .nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+  .btn { display:inline-block; cursor:pointer; text-decoration:none; padding:8px 13px; border-radius:8px; border:1.5px solid var(--emerald); background:rgba(52,211,153,0.15); color:var(--ink); font-weight:600; font-size:0.84rem; }
+  .btn:hover { background:rgba(52,211,153,0.28); }
+  .btn-gold { border-color:var(--gold); background:rgba(234,179,75,0.16); }
+  .layout { display:grid; grid-template-columns:minmax(min(100%,300px),340px) minmax(0,1fr); gap:16px; margin-bottom:16px; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1.5px solid var(--border); border-radius:14px; padding:16px; min-width:0; }
+  .card h2 { margin:0 0 10px; font-size:0.96rem; font-family:ui-monospace,monospace; color:var(--cyan); }
+  .ctrl { margin-bottom:12px; }
+  .ctrl label { display:flex; justify-content:space-between; font-size:0.82rem; font-family:ui-monospace,monospace; color:var(--muted); margin-bottom:4px; }
+  select, input[type="range"] { width:100%; accent-color:var(--gold); }
+  select { background:var(--panel2); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:8px; font-size:0.88rem; }
+  .presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .parts-list { display:grid; grid-template-columns:1fr; gap:5px; }
+  .part-row { display:flex; align-items:center; gap:8px; font-size:0.81rem; background:var(--panel2); padding:6px 8px; border-radius:7px; border:1px solid var(--border); cursor:pointer; }
+  .swatch { width:12px; height:12px; border-radius:3px; flex-shrink:0; border:1px solid rgba(255,255,255,0.35); }
+  .canvas-wrap { position:relative; width:100%; background:#040812; border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:12px; }
+  canvas { width:100%; height:480px; display:block; touch-action:none; }
+  @media (max-width:600px) { canvas { height:320px; } }
+  .specs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:8px; font-family:ui-monospace,monospace; font-size:0.78rem; }
+  .spec-box { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:8px 10px; }
+  .spec-box .lbl { color:var(--muted); display:block; font-size:0.72rem; }
+  .spec-box .val { color:var(--emerald); font-weight:700; font-size:0.88rem; }
+  footer { background:rgba(10,16,30,0.92); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-family:ui-monospace,monospace; font-size:0.78rem; color:var(--muted); }
+  footer strong { color:var(--emerald); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="r5-top">
+    <strong>OPEN-SOURCE EDUCATIONAL &amp; PRECLINICAL BIOMECHANICS RESEARCH PROTOTYPE ONLY:</strong>
+    Not a medical device; zero clinical claims, zero autonomous actuation. Any clinical pediatric orthotics care MUST occur strictly under licensed pediatric neurologists, orthopedic surgeons, Certified Prosthetist-Orthotists (CPO), physical therapists, and FDA/IRB regulatory oversight.
+  </div>
+
+  <header>
+    <div>
+      <div class="kicker">Zoe Gentle Stride - 36 Watertight Binary STLs (4 Growth Stages x 9 Parts)</div>
+      <h1>Zero-CDN Interactive 3D CAD Assembly Viewer</h1>
+    </div>
+    <div class="nav-links">
+      <a class="btn btn-gold" href="index.html">Back to Gait Showcase</a>
+      <a class="btn" href="PRINT_GUIDE.txt" download>PRINT_GUIDE.txt</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="card">
+      <h2>01 - ASSEMBLY &amp; VIEW CONTROLS</h2>
+      <div class="ctrl">
+        <label for="selStage"><span>Pediatric Growth Stage</span></label>
+        <select id="selStage" aria-label="Pediatric Growth Stage">
+          <option value="stage1_early_childhood">Stage 1: Early Childhood (2-4y, 16 kg)</option>
+          <option value="stage2_lower_primary" selected>Stage 2: Lower Primary (4-7y, 25 kg)</option>
+          <option value="stage3_upper_primary">Stage 3: Upper Primary (7-10y, 35 kg)</option>
+          <option value="stage4_pre_teen">Stage 4: Pre-Teen (10-12+y, 45 kg)</option>
+        </select>
+      </div>
+
+      <div class="ctrl">
+        <label for="slExplode"><span>Explode Spread (%)</span><span id="vExplode">0%</span></label>
+        <input id="slExplode" type="range" min="0" max="100" step="2" value="0">
+      </div>
+
+      <div class="ctrl">
+        <label class="part-row" for="chkWireframe">
+          <input id="chkWireframe" type="checkbox">
+          <span>Wireframe Overlay</span>
+        </label>
+      </div>
+
+      <div class="ctrl">
+        <span style="display:block;font-size:0.8rem;font-family:ui-monospace,monospace;color:var(--muted);margin-bottom:6px;">Camera View Presets (Drag: Orbit | Wheel: Zoom)</span>
+        <div class="presets">
+          <button type="button" class="btn btn-gold" data-preset="iso">Iso</button>
+          <button type="button" class="btn" data-preset="front">Front</button>
+          <button type="button" class="btn" data-preset="side">Side</button>
+          <button type="button" class="btn" data-preset="top">Top</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <span style="display:block;font-size:0.8rem;font-family:ui-monospace,monospace;color:var(--muted);margin-bottom:6px;">Modular Subassemblies (9 Parts)</span>
+        <div class="parts-list" id="partsList"></div>
+      </div>
+    </aside>
+
+    <main class="card">
+      <h2 id="stageHeading">02 - STAGE 2: LOWER PRIMARY (265 MM TIBIAL, 25 KG)</h2>
+      <div class="canvas-wrap">
+        <canvas id="glCanvas" width="900" height="520" aria-label="3D WebGL CAD Canvas"></canvas>
+      </div>
+      <div class="specs-grid" id="specsGrid"></div>
+    </main>
+  </div>
+
+  <footer>
+    <strong>STRICT PRECLINICAL &amp; NON-CLINICAL SAFETY NOTICE:</strong>
+    Open-source educational mechanical &amp; computational CPG research prototype only
+    (<code>executed=False</code>, <code>clinical_action_authorized=False</code>,
+    <code>medical_device_cleared=False</code>, <code>cure_claim=False</code>,
+    <code>sentience_claimed=False</code>, <code>tokens_used=0</code>,
+    <code>hardware_output_emitted=False</code>). Zero external CDNs, zero autoplay.
+  </footer>
+</div>
+
+<script src="assets/js/cad_bundle.js"></script>
+<script>
+(() => {
+  "use strict";
+  const B = window.ZOE_GENTLE_STRIDE_BUNDLE;
+  if (!B) { return; }
+
+  const canvas = document.getElementById("glCanvas");
+  const selStage = document.getElementById("selStage");
+  const slExplode = document.getElementById("slExplode");
+  const vExplode = document.getElementById("vExplode");
+  const chkWireframe = document.getElementById("chkWireframe");
+  const partsList = document.getElementById("partsList");
+  const specsGrid = document.getElementById("specsGrid");
+  const stageHeading = document.getElementById("stageHeading");
+
+  const visibleParts = {};
+  B.parts.forEach(p => { visibleParts[p.name] = true; });
+
+  function hexToRgb01(hex) {
+    const clean = (hex || "#4a7ba7").replace("#", "");
+    const n = parseInt(clean, 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+
+  function decodeB64Bytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out.buffer;
+  }
+
+  function parseStlMesh(b64) {
+    const buf = decodeB64Bytes(b64);
+    const view = new DataView(buf);
+    const triCount = view.getUint32(80, true);
+    const pos = new Float32Array(triCount * 9);
+    const norm = new Float32Array(triCount * 9);
+    const wire = new Float32Array(triCount * 18);
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    let off = 84;
+    for (let t = 0; t < triCount; t++) {
+      const x0 = view.getFloat32(off + 12, true), y0 = view.getFloat32(off + 16, true), z0 = view.getFloat32(off + 20, true);
+      const x1 = view.getFloat32(off + 24, true), y1 = view.getFloat32(off + 28, true), z1 = view.getFloat32(off + 32, true);
+      const x2 = view.getFloat32(off + 36, true), y2 = view.getFloat32(off + 40, true), z2 = view.getFloat32(off + 44, true);
+      off += 50;
+      const b = t * 9;
+      pos[b] = x0; pos[b + 1] = y0; pos[b + 2] = z0;
+      pos[b + 3] = x1; pos[b + 4] = y1; pos[b + 5] = z1;
+      pos[b + 6] = x2; pos[b + 7] = y2; pos[b + 8] = z2;
+
+      const w = t * 18;
+      wire[w] = x0; wire[w+1] = y0; wire[w+2] = z0; wire[w+3] = x1; wire[w+4] = y1; wire[w+5] = z1;
+      wire[w+6] = x1; wire[w+7] = y1; wire[w+8] = z1; wire[w+9] = x2; wire[w+10] = y2; wire[w+11] = z2;
+      wire[w+12] = x2; wire[w+13] = y2; wire[w+14] = z2; wire[w+15] = x0; wire[w+16] = y0; wire[w+17] = z0;
+
+      if (x0 < minX) minX = x0; if (y0 < minY) minY = y0; if (z0 < minZ) minZ = z0;
+      if (x1 < minX) minX = x1; if (y1 < minY) minY = y1; if (z1 < minZ) minZ = z1;
+      if (x2 < minX) minX = x2; if (y2 < minY) minY = y2; if (z2 < minZ) minZ = z2;
+      if (x0 > maxX) maxX = x0; if (y0 > maxY) maxY = y0; if (z0 > maxZ) maxZ = z0;
+      if (x1 > maxX) maxX = x1; if (y1 > maxY) maxY = y1; if (z1 > maxZ) maxZ = z1;
+      if (x2 > maxX) maxX = x2; if (y2 > maxY) maxY = y2; if (z2 > maxZ) maxZ = z2;
+
+      const e1x = x1 - x0, e1y = y1 - y0, e1z = z1 - z0;
+      const e2x = x2 - x0, e2y = y2 - y0, e2z = z2 - z0;
+      const nx = e1y * e2z - e1z * e2y;
+      const ny = e1z * e2x - e1x * e2z;
+      const nz = e1x * e2y - e1y * e2x;
+      const ln = Math.hypot(nx, ny, nz) || 1;
+      const fx = nx / ln, fy = ny / ln, fz = nz / ln;
+      norm[b] = fx; norm[b + 1] = fy; norm[b + 2] = fz;
+      norm[b + 3] = fx; norm[b + 4] = fy; norm[b + 5] = fz;
+      norm[b + 6] = fx; norm[b + 7] = fy; norm[b + 8] = fz;
+    }
+    return { triCount, pos, norm, wire, min:[minX, minY, minZ], max:[maxX, maxY, maxZ] };
+  }
+
+  // Matrix math (column-major)
+  function matMul(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        out[c*4 + r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+      }
+    }
+    return out;
+  }
+  function matPersp(fov, aspect, near, far) {
+    const f = 1.0 / Math.tan(fov * 0.5), nf = 1.0 / (near - far);
+    return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+  }
+  function matLookAt(eye, target, up) {
+    let fx = target[0]-eye[0], fy = target[1]-eye[1], fz = target[2]-eye[2];
+    const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
+    let sx = fy*up[2] - fz*up[1], sy = fz*up[0] - fx*up[2], sz = fx*up[1] - fy*up[0];
+    const sl = Math.hypot(sx, sy, sz) || 1; sx /= sl; sy /= sl; sz /= sl;
+    const ux = sy*fz - sz*fy, uy = sz*fx - sx*fz, uz = sx*fy - sy*fx;
+    return new Float32Array([
+      sx, ux, -fx, 0,
+      sy, uy, -fy, 0,
+      sz, uz, -fz, 0,
+      -(sx*eye[0]+sy*eye[1]+sz*eye[2]),
+      -(ux*eye[0]+uy*eye[1]+uz*eye[2]),
+      (fx*eye[0]+fy*eye[1]+fz*eye[2]), 1
+    ]);
+  }
+
+  const gl = canvas.getContext("webgl", { antialias:true, preserveDrawingBuffer:true })
+          || canvas.getContext("experimental-webgl", { antialias:true, preserveDrawingBuffer:true });
+
+  let prog = null, loc = {};
+  if (gl) {
+    const vsSrc = `
+      attribute vec3 aPos;
+      attribute vec3 aNorm;
+      uniform mat4 uViewProj;
+      uniform vec3 uOffset;
+      varying vec3 vNorm;
+      varying vec3 vPos;
+      void main(void) {
+        vec3 wp = aPos + uOffset;
+        vPos = wp;
+        vNorm = aNorm;
+        gl_Position = uViewProj * vec4(wp, 1.0);
+      }`;
+    const fsSrc = `
+      precision mediump float;
+      uniform vec3 uColor;
+      uniform vec3 uEye;
+      uniform float uWireMode;
+      varying vec3 vNorm;
+      varying vec3 vPos;
+      void main(void) {
+        if (uWireMode > 0.5) {
+          gl_FragColor = vec4(0.95, 0.98, 1.0, 1.0);
+          return;
+        }
+        vec3 N = normalize(vNorm);
+        if (!gl_FrontFacing) N = -N;
+        vec3 L1 = normalize(vec3(0.55, -0.65, 0.85));
+        vec3 L2 = normalize(vec3(-0.70, 0.50, 0.30));
+        vec3 V = normalize(uEye - vPos);
+        vec3 H = normalize(L1 + V);
+        float d1 = max(dot(N, L1), 0.0);
+        float d2 = max(dot(N, L2), 0.0);
+        float sp = pow(max(dot(N, H), 0.0), 32.0) * 0.24;
+        float amb = 0.28 + 0.08 * (N.z * 0.5 + 0.5);
+        vec3 c = uColor * (amb + 0.62 * d1 + 0.22 * d2) + vec3(1.0) * sp;
+        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+      }`;
+    const compile = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    loc = {
+      aPos: gl.getAttribLocation(prog, "aPos"),
+      aNorm: gl.getAttribLocation(prog, "aNorm"),
+      uViewProj: gl.getUniformLocation(prog, "uViewProj"),
+      uOffset: gl.getUniformLocation(prog, "uOffset"),
+      uColor: gl.getUniformLocation(prog, "uColor"),
+      uEye: gl.getUniformLocation(prog, "uEye"),
+      uWireMode: gl.getUniformLocation(prog, "uWireMode")
+    };
+  }
+
+  const stageCache = {};
+  function getStageGpuData(stageId) {
+    if (stageCache[stageId]) return stageCache[stageId];
+    const st = B.stages[stageId];
+    const parts = {};
+    B.parts.forEach(pm => {
+      const parsed = parseStlMesh(st.stl_b64[pm.name]);
+      const gpu = { parsed, rgb: hexToRgb01(pm.color_hex) };
+      if (gl) {
+        gpu.posBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, gpu.posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, parsed.pos, gl.STATIC_DRAW);
+
+        gpu.normBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, gpu.normBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, parsed.norm, gl.STATIC_DRAW);
+
+        gpu.wireBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, gpu.wireBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, parsed.wire, gl.STATIC_DRAW);
+      }
+      parts[pm.name] = gpu;
+    });
+    stageCache[stageId] = parts;
+    return parts;
+  }
+
+  // Camera state
+  let az = 0.65, el = 0.34, dist = 620.0;
+
+  function render() {
+    const stageId = selStage.value;
+    const st = B.stages[stageId];
+    const expFrac = parseFloat(slExplode.value) / 100.0;
+    const wireframe = chkWireframe.checked;
+    const gpuParts = getStageGpuData(stageId);
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(300, Math.round(rect.width * dpr));
+    const h = Math.max(300, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+
+    const czTarget = st.tibial_nom_mm * 0.62 + expFrac * 90.0;
+    const target = [0, 30, czTarget];
+    const eye = [
+      target[0] + dist * Math.cos(el) * Math.cos(az),
+      target[1] + dist * Math.cos(el) * Math.sin(az),
+      target[2] + dist * Math.sin(el)
+    ];
+    const up = Math.abs(Math.sin(el)) > 0.98 ? [0, 1, 0] : [0, 0, 1];
+
+    if (gl && prog) {
+      gl.viewport(0, 0, w, h);
+      gl.enable(gl.DEPTH_TEST);
+      gl.clearColor(0.025, 0.045, 0.095, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(prog);
+
+      const proj = matPersp(40 * Math.PI / 180, w / h, 2.0, 4000.0);
+      const view = matLookAt(eye, target, up);
+      const vp = matMul(proj, view);
+      gl.uniformMatrix4fv(loc.uViewProj, false, vp);
+      gl.uniform3f(loc.uEye, eye[0], eye[1], eye[2]);
+
+      B.parts.forEach(pm => {
+        if (!visibleParts[pm.name]) return;
+        const g = gpuParts[pm.name];
+        const aOff = st.assembly_offsets[pm.name];
+        const eOff = st.exploded_offsets[pm.name];
+        const ox = aOff[0] + (eOff[0] - aOff[0]) * expFrac;
+        const oy = aOff[1] + (eOff[1] - aOff[1]) * expFrac;
+        const oz = aOff[2] + (eOff[2] - aOff[2]) * expFrac;
+        gl.uniform3f(loc.uOffset, ox, oy, oz);
+
+        if (!wireframe) {
+          gl.uniform1f(loc.uWireMode, 0.0);
+          gl.uniform3f(loc.uColor, g.rgb[0], g.rgb[1], g.rgb[2]);
+          gl.bindBuffer(gl.ARRAY_BUFFER, g.posBuf);
+          gl.enableVertexAttribArray(loc.aPos);
+          gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+          gl.bindBuffer(gl.ARRAY_BUFFER, g.normBuf);
+          gl.enableVertexAttribArray(loc.aNorm);
+          gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+          gl.drawArrays(gl.TRIANGLES, 0, g.parsed.triCount * 3);
+        } else {
+          gl.uniform1f(loc.uWireMode, 0.0);
+          gl.uniform3f(loc.uColor, g.rgb[0] * 0.55, g.rgb[1] * 0.55, g.rgb[2] * 0.55);
+          gl.bindBuffer(gl.ARRAY_BUFFER, g.posBuf);
+          gl.enableVertexAttribArray(loc.aPos);
+          gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+          gl.bindBuffer(gl.ARRAY_BUFFER, g.normBuf);
+          gl.enableVertexAttribArray(loc.aNorm);
+          gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+          gl.drawArrays(gl.TRIANGLES, 0, g.parsed.triCount * 3);
+
+          gl.uniform1f(loc.uWireMode, 1.0);
+          gl.bindBuffer(gl.ARRAY_BUFFER, g.wireBuf);
+          gl.enableVertexAttribArray(loc.aPos);
+          gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+          gl.disableVertexAttribArray(loc.aNorm);
+          gl.drawArrays(gl.LINES, 0, g.parsed.triCount * 6);
+        }
+      });
+    }
+  }
+
+  function updateInspector() {
+    const st = B.stages[selStage.value];
+    const ld = st.loads;
+    const tol = ld.tolerances;
+    stageHeading.textContent = `02 - ${st.label.toUpperCase()} (${st.tibial_nom_mm} MM TIBIAL, ${st.design_mass_kg} KG)`;
+    vExplode.textContent = `${slExplode.value}%`;
+    const items = [
+      ["Tibial / Femoral", `${st.tibial_nom_mm} / ${st.femoral_nom_mm} mm`],
+      ["Foot Blade Nom.", `${st.foot_nom_mm} mm (${st.blade_width_mm}x${st.blade_thickness_mm})`],
+      ["Design Mass / W", `${st.design_mass_kg} kg / ${ld.W_N.toFixed(1)} N`],
+      ["Safety Factor (S/D)", `${ld.sf_static.toFixed(2)} / ${ld.sf_dynamic.toFixed(2)}`],
+      ["Strut Rad. Clearance", `${tol.strut_radial_clearance_mm.toFixed(2)} mm`],
+      ["Zero-Pinch Guard Gap", `${tol.pinch_guard_gap_mm.toFixed(2)} mm (< 1.0)`],
+      ["Coupler Clearance", `${tol.coupler_clearance_mm.toFixed(2)} mm`],
+      ["Liner Allowance", `${tol.liner_allowance_mm.toFixed(1)} mm radial`],
+    ];
+    specsGrid.innerHTML = items.map(([k, v]) =>
+      `<div class="spec-box"><span class="lbl">${k}</span><span class="val">${v}</span></div>`
+    ).join("");
+  }
+
+  // Build 9 part visibility toggles
+  B.parts.forEach(pm => {
+    const lbl = document.createElement("label");
+    lbl.className = "part-row";
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = true;
+    chk.id = `part_${pm.name}`;
+    chk.addEventListener("change", () => {
+      visibleParts[pm.name] = chk.checked;
+      render();
+    });
+    const sw = document.createElement("span");
+    sw.className = "swatch";
+    sw.style.background = pm.color_hex;
+    const tx = document.createElement("span");
+    tx.textContent = `${pm.label} (${pm.name})`;
+    lbl.appendChild(chk);
+    lbl.appendChild(sw);
+    lbl.appendChild(tx);
+    partsList.appendChild(lbl);
+  });
+
+  selStage.addEventListener("change", () => { updateInspector(); render(); });
+  slExplode.addEventListener("input", () => { updateInspector(); render(); });
+  chkWireframe.addEventListener("change", () => { render(); });
+
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const p = btn.getAttribute("data-preset");
+      if (p === "iso") { az = 0.65; el = 0.34; dist = 620; }
+      else if (p === "front") { az = 1.5708; el = 0.02; dist = 620; }
+      else if (p === "side") { az = 0.0; el = 0.02; dist = 620; }
+      else if (p === "top") { az = 0.0; el = 1.48; dist = 640; }
+      render();
+    });
+  });
+
+  let dragging = false, lastX = 0, lastY = 0;
+  canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+  window.addEventListener("pointerup", () => { dragging = false; });
+  window.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    az -= dx * 0.01;
+    el = Math.max(-1.48, Math.min(1.48, el + dy * 0.01));
+    render();
+  });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    dist = Math.max(220, Math.min(1400, dist + e.deltaY * 0.45));
+    render();
+  }, { passive:false });
+
+  updateInspector();
+  render();
+})();
+</script>
+</body>
+</html>

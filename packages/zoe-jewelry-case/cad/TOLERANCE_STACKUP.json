@@ -1,0 +1,144 @@
+{
+  "standard": "ZJC-BAY-72-3L",
+  "bus_standard": "ZJC-BUS-6",
+  "process_assumptions": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "xy_tol_mm": 0.15,
+    "z_tol_mm": 0.12
+  },
+  "electrical_bench_limit": "5V DC <= 500 mA PTC polyfuse only. Zero autonomous actuation.",
+  "r5_disclaimer": "Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY",
+  "clinical_oversight_notice": "Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.",
+  "safety_flags": {
+    "medical_device_cleared": false,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "sentience_claimed": false,
+    "executed": false,
+    "tokens_used": 0
+  },
+  "stackups": [
+    {
+      "id": "spigot_throat_radial",
+      "name": "Spigot-to-Throat Radial Clearance",
+      "formula": "(D_throat - D_spigot) / 2",
+      "nominal_mm": 0.3,
+      "wc_min_mm": 0.15,
+      "wc_max_mm": 0.45,
+      "rss_min_mm": 0.194,
+      "rss_max_mm": 0.406,
+      "target_criterion": ">= 0.100 mm slip fit",
+      "pass": true
+    },
+    {
+      "id": "lug_pocket_radial",
+      "name": "Lug-Tip-to-Pocket Radial Clearance",
+      "formula": "(D_pocket - D_lug_od) / 2",
+      "nominal_mm": 0.4,
+      "wc_min_mm": 0.25,
+      "wc_max_mm": 0.55,
+      "rss_min_mm": 0.294,
+      "rss_max_mm": 0.506,
+      "target_criterion": ">= 0.150 mm free twist rotation",
+      "pass": true
+    },
+    {
+      "id": "lug_radial_shear",
+      "name": "Lug Radial Shear Engagement",
+      "formula": "(D_lug_od - D_throat) / 2",
+      "nominal_mm": 3.3,
+      "wc_min_mm": 3.15,
+      "wc_max_mm": 3.45,
+      "rss_min_mm": 3.194,
+      "rss_max_mm": 3.406,
+      "target_criterion": ">= 3.000 mm (>7 FDM perimeters)",
+      "pass": true
+    },
+    {
+      "id": "axial_lug_groove",
+      "name": "Axial Lug-to-Groove Clearance",
+      "formula": "H_groove - t_lug",
+      "nominal_mm": 0.6,
+      "wc_min_mm": 0.36,
+      "wc_max_mm": 0.84,
+      "rss_min_mm": 0.43,
+      "rss_max_mm": 0.77,
+      "target_criterion": ">= 0.200 mm clearance (preloaded by 1.0 mm wave washer)",
+      "pass": true
+    },
+    {
+      "id": "poka_yoke_keying_arc",
+      "name": "Poka-Yoke Asymmetric Lug Keying Interference",
+      "formula": "rad(40 - 36) * 30.95",
+      "nominal_mm": 2.161,
+      "wc_min_mm": 1.561,
+      "wc_max_mm": 2.761,
+      "rss_min_mm": 1.861,
+      "rss_max_mm": 2.461,
+      "target_criterion": ">= 1.000 mm positive wrong-slot interference",
+      "pass": true
+    },
+    {
+      "id": "lid_tray_perimeter",
+      "name": "Lid Inner Skirt to Tray Rim Perimeter Clearance",
+      "formula": "(tray_cavity_rim_od - lid_skirt_od) / 2",
+      "nominal_mm": 0.35,
+      "wc_min_mm": 0.15,
+      "wc_max_mm": 0.55,
+      "rss_min_mm": 0.209,
+      "rss_max_mm": 0.491,
+      "target_criterion": ">= 0.100 mm per-side closure clearance",
+      "pass": true
+    },
+    {
+      "id": "pogo_pin_stroke",
+      "name": "ZJC-BUS-6 Pogo Pin Axial Compression Stroke",
+      "formula": "Z_stroke_nom \u00b1 tol",
+      "nominal_mm": 1.0,
+      "wc_min_mm": 0.62,
+      "wc_max_mm": 1.38,
+      "rss_min_mm": 0.78,
+      "rss_max_mm": 1.22,
+      "target_criterion": "within [0.400, 1.800] mm of 2.00 mm rated stroke",
+      "pass": true
+    }
+  ],
+  "tray_packing_checks": [
+    {
+      "id": "row1_x_sum",
+      "description": "Bay 1 (165.4) + 2.4 divider + Bay 2 (42.2) <= 210.0 mm cavity",
+      "value_mm": 210.0,
+      "limit_mm": 210.0,
+      "pass": true
+    },
+    {
+      "id": "row2_x_sum",
+      "description": "Bay 3 (75.5) + 2.4 + Bay 4 (46.0) + 2.4 + Bay 5 (83.7) <= 210.0 mm cavity",
+      "value_mm": 210.0,
+      "limit_mm": 210.0,
+      "pass": true
+    },
+    {
+      "id": "col_y_sum",
+      "description": "Lower row (105.4) + 2.4 divider + Upper row (102.2) <= 210.0 mm cavity",
+      "value_mm": 210.0,
+      "limit_mm": 210.0,
+      "pass": true
+    },
+    {
+      "id": "lid_skirt_over_torso_z",
+      "description": "Torso top Z (103.0 mm) clears Lid 3.5 mm skirt bottom (104.5 mm) by 1.50 mm",
+      "value_mm": 1.5,
+      "limit_mm": 1.0,
+      "pass": true
+    },
+    {
+      "id": "torso_min_collar_rim_gap",
+      "description": "Minimum 3D collar rim clearance across all 21 Torso Hub port pairs (ARM_L<->LEG_L)",
+      "value_mm": 8.0,
+      "limit_mm": 5.0,
+      "pass": true
+    }
+  ]
+}

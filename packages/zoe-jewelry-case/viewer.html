@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoe Heirloom Jewelry Case - 3D WebGL Binary STL Viewer</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#070c18; --panel:#0f172a; --panel2:#16223b; --gold:#eab34b; --cyan:#38bdf8; --emerald:#34d399; --ink:#eef4ff; --muted:#9eb3d1; --border:#25385c; }
+  * { box-sizing:border-box; }
+  html, body { max-width:100%; overflow-x:hidden; }
+  body { margin:0; background:radial-gradient(circle at 80% 10%, rgba(234,179,75,0.12), transparent 42%), var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.45; }
+  .wrap { max-width:1260px; margin:0 auto; padding:18px 14px 42px; }
+  header { background:var(--panel); border:2px solid var(--gold); border-radius:14px; padding:16px 20px; margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  .kicker { font-family:ui-monospace,monospace; color:var(--gold); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; }
+  h1 { margin:4px 0; font-size:clamp(1.25rem,2.6vw,1.8rem); }
+  .nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+  .btn { display:inline-block; cursor:pointer; text-decoration:none; padding:8px 13px; border-radius:8px; border:1.5px solid var(--emerald); background:rgba(52,211,153,0.15); color:var(--ink); font-weight:600; font-size:0.84rem; }
+  .btn:hover { background:rgba(52,211,153,0.28); }
+  .btn-gold { border-color:var(--gold); background:rgba(234,179,75,0.16); }
+  .layout { display:grid; grid-template-columns:minmax(min(100%,290px),330px) minmax(0,1fr); gap:16px; margin-bottom:16px; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1.5px solid var(--border); border-radius:14px; padding:16px; min-width:0; }
+  .card h2 { margin:0 0 10px; font-size:0.96rem; font-family:ui-monospace,monospace; color:var(--gold); }
+  .ctrl { margin-bottom:12px; }
+  .ctrl label { display:block; font-size:0.82rem; font-family:ui-monospace,monospace; color:var(--muted); margin-bottom:4px; }
+  select { width:100%; background:var(--panel2); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:8px; font-size:0.86rem; }
+  .presets { display:flex; flex-wrap:wrap; gap:6px; }
+  .canvas-wrap { width:100%; background:#040812; border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:12px; }
+  canvas { width:100%; height:460px; display:block; touch-action:none; }
+  @media (max-width:600px) { canvas { height:300px; } }
+  .telemetry-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; font-family:ui-monospace,monospace; font-size:0.78rem; }
+  .spec-box { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:8px 10px; }
+  .spec-box .lbl { color:var(--muted); display:block; font-size:0.72rem; }
+  .spec-box .val { color:var(--emerald); font-weight:700; font-size:0.86rem; word-break:break-word; }
+  footer { background:rgba(10,16,30,0.92); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-family:ui-monospace,monospace; font-size:0.78rem; color:var(--muted); }
+  footer strong { color:var(--emerald); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">Zoe Heirloom Jewelry Case - 6 Watertight Binary .STL Parts (&lt;= 220 mm Bed)</div>
+      <h1>Zero-CDN Interactive 3D CAD Viewer (ZJC-BAY-72-3L)</h1>
+    </div>
+    <div class="nav-links">
+      <a class="btn btn-gold" href="./index.html">Back to Jewelry Case Salon</a>
+      <a class="btn" href="./PRINT_GUIDE.txt" download>PRINT_GUIDE.txt</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="card">
+      <h2>01 - STL PART SELECTOR &amp; CAMERA</h2>
+      <div class="ctrl">
+        <label for="partSelect">Select Printable CAD Part (6 STLs)</label>
+        <select id="partSelect" aria-label="Select STL Part">
+          <option value="torso_docking_hub">torso_docking_hub - 72 mm 7-Port Torso Hub</option>
+          <option value="cognitive_brain_puck">cognitive_brain_puck - 9-Sister Brain Puck</option>
+          <option value="sensory_head_dome">sensory_head_dome - Head Dome + 2x4 Braille</option>
+          <option value="limb_spine_coupler_ring">limb_spine_coupler_ring - Bayonet Coupler Ring</option>
+          <option value="jewelry_case_tray">jewelry_case_tray - 5-Bay Heirloom Tray</option>
+          <option value="jewelry_case_lid">jewelry_case_lid - Hinged Organizer Lid</option>
+        </select>
+      </div>
+
+      <div class="ctrl">
+        <label>Camera Presets (Drag Canvas: Orbit | Wheel: Zoom)</label>
+        <div class="presets">
+          <button type="button" class="btn btn-gold" data-preset="iso">Iso</button>
+          <button type="button" class="btn" data-preset="front">Front</button>
+          <button type="button" class="btn" data-preset="side">Side</button>
+          <button type="button" class="btn" data-preset="top">Top</button>
+        </div>
+      </div>
+
+      <div class="ctrl" style="font-size:0.8rem;color:var(--muted);">
+        <p id="partDesc" style="margin:0;"></p>
+      </div>
+    </aside>
+
+    <main class="card">
+      <h2 id="activeTitle">02 - TORSO_DOCKING_HUB.STL</h2>
+      <div class="canvas-wrap">
+        <canvas id="glCanvas" width="900" height="480" aria-label="3D WebGL STL Canvas"></canvas>
+      </div>
+      <div class="telemetry-grid" id="telemetryGrid"></div>
+    </main>
+  </div>
+
+  <footer>
+    <strong>STRICT NON-CLINICAL &amp; EDUCATIONAL RESEARCH NOTICE:</strong>
+    Open-source educational, robotics &amp; preclinical biomechanics research prototype only
+    (<code>medical_device_cleared=False</code>, <code>clinical_action_authorized=False</code>,
+    <code>cure_claim=False</code>, <code>sentience_claimed=False</code>,
+    <code>executed=False</code>, <code>tokens_used=0</code>). Any real pediatric prosthetic/orthotic
+    or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT,
+    and FDA/IRB regulatory oversight. Zero external CDNs, zero autoplay.
+  </footer>
+</div>
+
+<script src="./assets/js/zjc_stl_bundle.js"></script>
+<script>
+(() => {
+  "use strict";
+  const STL_B64 = window.ZJC_STL_B64 || {};
+  const BUNDLE = window.ZJC_WEB_BUNDLE || {};
+  const MANIFEST = BUNDLE.cad_manifest || [];
+  const COLORS = {
+    jewelry_case_tray: [0.23, 0.43, 0.55],
+    jewelry_case_lid: [0.35, 0.56, 0.66],
+    torso_docking_hub: [0.18, 0.49, 0.44],
+    cognitive_brain_puck: [0.61, 0.35, 0.71],
+    sensory_head_dome: [0.85, 0.47, 0.02],
+    limb_spine_coupler_ring: [0.36, 0.44, 0.52]
+  };
+
+  const canvas = document.getElementById("glCanvas");
+  const partSelect = document.getElementById("partSelect");
+  const activeTitle = document.getElementById("activeTitle");
+  const partDesc = document.getElementById("partDesc");
+  const telemetryGrid = document.getElementById("telemetryGrid");
+
+  function decodeB64(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+
+  function parseBinaryStl(buf) {
+    const view = new DataView(buf);
+    const triCount = view.getUint32(80, true);
+    const pos = new Float32Array(triCount * 9);
+    const norm = new Float32Array(triCount * 9);
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    let vol6 = 0;
+    let off = 84;
+    for (let t = 0; t < triCount; t++) {
+      const x0 = view.getFloat32(off + 12, true), y0 = view.getFloat32(off + 16, true), z0 = view.getFloat32(off + 20, true);
+      const x1 = view.getFloat32(off + 24, true), y1 = view.getFloat32(off + 28, true), z1 = view.getFloat32(off + 32, true);
+      const x2 = view.getFloat32(off + 36, true), y2 = view.getFloat32(off + 40, true), z2 = view.getFloat32(off + 44, true);
+      off += 50;
+      const b = t * 9;
+      pos[b] = x0; pos[b + 1] = y0; pos[b + 2] = z0;
+      pos[b + 3] = x1; pos[b + 4] = y1; pos[b + 5] = z1;
+      pos[b + 6] = x2; pos[b + 7] = y2; pos[b + 8] = z2;
+
+      if (x0 < minX) minX = x0; if (y0 < minY) minY = y0; if (z0 < minZ) minZ = z0;
+      if (x1 < minX) minX = x1; if (y1 < minY) minY = y1; if (z1 < minZ) minZ = z1;
+      if (x2 < minX) minX = x2; if (y2 < minY) minY = y2; if (z2 < minZ) minZ = z2;
+      if (x0 > maxX) maxX = x0; if (y0 > maxY) maxY = y0; if (z0 > maxZ) maxZ = z0;
+      if (x1 > maxX) maxX = x1; if (y1 > maxY) maxY = y1; if (z1 > maxZ) maxZ = z1;
+      if (x2 > maxX) maxX = x2; if (y2 > maxY) maxY = y2; if (z2 > maxZ) maxZ = z2;
+
+      const e1x = x1 - x0, e1y = y1 - y0, e1z = z1 - z0;
+      const e2x = x2 - x0, e2y = y2 - y0, e2z = z2 - z0;
+      const nx = e1y * e2z - e1z * e2y;
+      const ny = e1z * e2x - e1x * e2z;
+      const nz = e1x * e2y - e1y * e2x;
+      const ln = Math.hypot(nx, ny, nz) || 1;
+      const fx = nx / ln, fy = ny / ln, fz = nz / ln;
+      norm[b] = fx; norm[b + 1] = fy; norm[b + 2] = fz;
+      norm[b + 3] = fx; norm[b + 4] = fy; norm[b + 5] = fz;
+      norm[b + 6] = fx; norm[b + 7] = fy; norm[b + 8] = fz;
+
+      vol6 += x0 * (y1 * z2 - z1 * y2) + y0 * (z1 * x2 - x1 * z2) + z0 * (x1 * y2 - y1 * x2);
+    }
+    const bboxSize = [maxX - minX, maxY - minY, maxZ - minZ];
+    const center = [(minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5];
+    return { triCount, byteLength: buf.byteLength, pos, norm, bboxSize, center, volumeCm3: vol6 / 6000.0 };
+  }
+
+  function matMul(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        out[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+      }
+    }
+    return out;
+  }
+  function matPersp(fov, aspect, near, far) {
+    const f = 1.0 / Math.tan(fov * 0.5), nf = 1.0 / (near - far);
+    return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+  }
+  function matLookAt(eye, target, up) {
+    let fx = target[0]-eye[0], fy = target[1]-eye[1], fz = target[2]-eye[2];
+    const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
+    let sx = fy*up[2] - fz*up[1], sy = fz*up[0] - fx*up[2], sz = fx*up[1] - fy*up[0];
+    const sl = Math.hypot(sx, sy, sz) || 1; sx /= sl; sy /= sl; sz /= sl;
+    const ux = sy*fz - sz*fy, uy = sz*fx - sx*fz, uz = sx*fy - sy*fx;
+    return new Float32Array([
+      sx, ux, -fx, 0,
+      sy, uy, -fy, 0,
+      sz, uz, -fz, 0,
+      -(sx*eye[0]+sy*eye[1]+sz*eye[2]),
+      -(ux*eye[0]+uy*eye[1]+uz*eye[2]),
+      (fx*eye[0]+fy*eye[1]+fz*eye[2]), 1
+    ]);
+  }
+
+  const gl = canvas.getContext("webgl", { antialias:true, preserveDrawingBuffer:true })
+          || canvas.getContext("experimental-webgl", { antialias:true, preserveDrawingBuffer:true });
+
+  let prog = null, loc = {};
+  if (gl) {
+    const vs = `
+      attribute vec3 aPos;
+      attribute vec3 aNorm;
+      uniform mat4 uViewProj;
+      varying vec3 vNorm;
+      varying vec3 vPos;
+      void main(void) {
+        vPos = aPos;
+        vNorm = aNorm;
+        gl_Position = uViewProj * vec4(aPos, 1.0);
+      }`;
+    const fs = `
+      precision mediump float;
+      uniform vec3 uColor;
+      uniform vec3 uEye;
+      varying vec3 vNorm;
+      varying vec3 vPos;
+      void main(void) {
+        vec3 N = normalize(vNorm);
+        if (!gl_FrontFacing) N = -N;
+        vec3 L1 = normalize(vec3(0.55, -0.65, 0.85));
+        vec3 L2 = normalize(vec3(-0.70, 0.50, 0.30));
+        vec3 V = normalize(uEye - vPos);
+        vec3 H = normalize(L1 + V);
+        float d1 = max(dot(N, L1), 0.0);
+        float d2 = max(dot(N, L2), 0.0);
+        float sp = pow(max(dot(N, H), 0.0), 32.0) * 0.24;
+        float amb = 0.28 + 0.08 * (N.z * 0.5 + 0.5);
+        vec3 c = uColor * (amb + 0.62 * d1 + 0.22 * d2) + vec3(1.0) * sp;
+        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+      }`;
+    const comp = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    prog = gl.createProgram();
+    gl.attachShader(prog, comp(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, comp(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    loc = {
+      aPos: gl.getAttribLocation(prog, "aPos"),
+      aNorm: gl.getAttribLocation(prog, "aNorm"),
+      uViewProj: gl.getUniformLocation(prog, "uViewProj"),
+      uColor: gl.getUniformLocation(prog, "uColor"),
+      uEye: gl.getUniformLocation(prog, "uEye")
+    };
+  }
+
+  const meshCache = {};
+  function getMesh(partId) {
+    if (meshCache[partId]) return meshCache[partId];
+    const buf = decodeB64(STL_B64[partId]);
+    const mesh = parseBinaryStl(buf);
+    if (gl) {
+      mesh.posBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.posBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.STATIC_DRAW);
+      mesh.normBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.normBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, mesh.norm, gl.STATIC_DRAW);
+    }
+    meshCache[partId] = mesh;
+    return mesh;
+  }
+
+  let az = 0.72, el = 0.42, zoomScale = 1.0;
+
+  function render() {
+    const partId = partSelect.value;
+    const mesh = getMesh(partId);
+    const meta = MANIFEST.find(m => m.id === partId);
+    activeTitle.textContent = `02 - ${partId.toUpperCase()}.STL`;
+    partDesc.textContent = meta ? meta.description : partId;
+
+    const [dx, dy, dz] = mesh.bboxSize;
+    telemetryGrid.innerHTML = [
+      ["Part ID", partId],
+      ["Triangles", `${mesh.triCount} (${mesh.triCount.toLocaleString()})`],
+      ["Bounding Box (mm)", `${dx.toFixed(1)} x ${dy.toFixed(1)} x ${dz.toFixed(1)}`],
+      ["Signed Volume", `${mesh.volumeCm3.toFixed(2)} cm^3`],
+      ["Binary Size", `${mesh.byteLength.toLocaleString()} bytes`],
+      ["Bed Fit (<= 220 mm)", Math.max(dx, dy, dz) <= 220 ? "PASS" : "CHECK"]
+    ].map(([k, v]) => `<div class="spec-box"><span class="lbl">${k}</span><span class="val">${v}</span></div>`).join("");
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(300, Math.round(rect.width * dpr));
+    const h = Math.max(280, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+
+    const radius = Math.max(dx, dy, dz) * 1.85 * zoomScale;
+    const target = mesh.center;
+    const eye = [
+      target[0] + radius * Math.cos(el) * Math.cos(az),
+      target[1] + radius * Math.cos(el) * Math.sin(az),
+      target[2] + radius * Math.sin(el)
+    ];
+    const up = Math.abs(Math.sin(el)) > 0.98 ? [0, 1, 0] : [0, 0, 1];
+
+    if (gl && prog) {
+      gl.viewport(0, 0, w, h);
+      gl.enable(gl.DEPTH_TEST);
+      gl.clearColor(0.025, 0.045, 0.095, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(prog);
+      const vp = matMul(matPersp(40 * Math.PI / 180, w / h, 1.0, 4000.0), matLookAt(eye, target, up));
+      gl.uniformMatrix4fv(loc.uViewProj, false, vp);
+      gl.uniform3f(loc.uEye, eye[0], eye[1], eye[2]);
+      const col = COLORS[partId] || [0.3, 0.6, 0.8];
+      gl.uniform3f(loc.uColor, col[0], col[1], col[2]);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.posBuf);
+      gl.enableVertexAttribArray(loc.aPos);
+      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.normBuf);
+      gl.enableVertexAttribArray(loc.aNorm);
+      gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, mesh.triCount * 3);
+    }
+  }
+
+  partSelect.addEventListener("change", () => { zoomScale = 1.0; render(); });
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const p = btn.getAttribute("data-preset");
+      if (p === "iso") { az = 0.72; el = 0.42; }
+      else if (p === "front") { az = 1.5708; el = 0.05; }
+      else if (p === "side") { az = 0.0; el = 0.05; }
+      else if (p === "top") { az = 0.0; el = 1.48; }
+      zoomScale = 1.0;
+      render();
+    });
+  });
+
+  let dragging = false, lastX = 0, lastY = 0;
+  canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+  window.addEventListener("pointerup", () => { dragging = false; });
+  window.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    az -= dx * 0.012;
+    el = Math.max(-1.48, Math.min(1.48, el + dy * 0.012));
+    render();
+  });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    zoomScale = Math.max(0.45, Math.min(2.6, zoomScale + e.deltaY * 0.0012));
+    render();
+  }, { passive:false });
+
+  render();
+})();
+</script>
+</body>
+</html>

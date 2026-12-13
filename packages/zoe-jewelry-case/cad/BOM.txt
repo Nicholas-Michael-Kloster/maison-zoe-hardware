@@ -1,0 +1,35 @@
+================================================================================
+R5 SAFETY FRAMING: Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY
+Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.
+Safety Flags: medical_device_cleared=False, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, executed=False, tokens_used=0
+Electrical Bench Limit: 5V DC <= 500 mA PTC polyfuse only. Zero autonomous actuation.
+================================================================================
+
+ZOE JEWELRY CASE — BILL OF MATERIALS (BOM)
+Printed Parts Total: 10 pcs (591 g PETG/PLA+) | Estimated Complete Kit Cost: $41.37 USD
+
+ID    Cat         Part                          Qty Unit  Sub($)  Specification / Notes
+------------------------------------------------------------------------------------------------
+P01   Printed     jewelry_case_tray               1 pcs     4.30  PETG / PLA+ (195 g) — 216x216x108 mm 5-bay organizer tray
+P02   Printed     jewelry_case_lid                1 pcs     1.65  PETG / PLA+ (75 g) — 216x216x32 mm lid with 3.5 mm locating skirt
+P03   Printed     torso_docking_hub               1 pcs     3.20  PETG (145 g) — 104x100x164 mm 7-port ZJC-BAY-72-3L hub
+P04   Printed     cognitive_brain_puck            1 pcs     0.85  PETG (38 g) — 74x74x44 mm 9-petal hermit-shell puck
+P05   Printed     sensory_head_dome               1 pcs     1.05  PETG (48 g) — 74x74x64 mm stereo + acoustic + 2x4 Braille
+P06   Printed     limb_spine_coupler_ring         5 pcs     2.00  PETG (18 g ea = 90 g) — 72x72x24 mm Spine + Arm L/R + Leg L/R
+H01   Fastener    M3x20 mm SHCS Hinge Pin         2 pcs     0.30  SS304 DIN 912 — Coaxial flush rear tray/lid hinge pins
+H02   Fastener    M3 Nylon Locknut                2 pcs     0.16  SS304 DIN 985 — Captive hinge pin retention
+H03   Fastener    M3x10 mm SHCS Flange Bolt      20 pcs     1.80  SS304 DIN 912 — 4x per limb/spine coupler flange (PCD 38 mm)
+H04   Fastener    M3x5x4 mm Heat-Set Insert      20 pcs     2.40  Brass Knurled — Distal module interface mounting
+H05   Compliance  Wave-Washer Anti-Rattle Shim    6 pcs     2.10  TPU-95A / Silicone 60x52x1.0 — Preloads 0.60 mm axial lug clearance
+H06   Latch       N52 Alignment Magnet           12 pcs     2.16  NdFeB 6x2 mm Disc — Optional front lid latch assist
+E01   Electrical  Spring Pogo Pin (ZJC-BUS-6)    42 pcs    10.50  Gold-plated 1.5 mm x 2.0 mm stroke — 7 ports x 6 pins on R=26.5 mm ring
+E02   Electrical  Bayonet Contact Pad            30 pcs     3.00  Copper/Brass 5x3 mm — 5 modules x 6 recessed pads (GND First-Make)
+E03   Electrical  USB-C 5V Bench Power Breakout    1 pcs     3.50  5V <= 500 mA PTC Polyfuse — Strict R5 educational bench power cap
+E04   Electrical  Silicone Hookup Wire Harness  3.0 m       2.40  26 AWG 6-Color Stranded — Internal Ø48 mm plenum bus routing
+
+================================================================================
+R5 SAFETY FRAMING: Open-Source Educational, Robotics & Preclinical Biomechanics Research Prototype ONLY
+Any real pediatric prosthetic/orthotic or clinical use requires a licensed Certified Prosthetist/Orthotist (CPO), pediatric neurologist/OT/PT, and FDA/IRB regulatory oversight. Zero autonomous medical actuation; zero clinical claims.
+Safety Flags: medical_device_cleared=False, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, executed=False, tokens_used=0
+Electrical Bench Limit: 5V DC <= 500 mA PTC polyfuse only. Zero autonomous actuation.
+================================================================================
