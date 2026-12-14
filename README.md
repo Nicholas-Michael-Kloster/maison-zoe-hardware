@@ -1,8 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/open%20hardware-5%20CAD%20packages-53A4C2?style=flat-square&labelColor=0E1012" alt="5 open hardware CAD packages">
-  <img src="https://img.shields.io/badge/tests-109%2F109%20passed-E9E3D3?style=flat-square&labelColor=0E1012" alt="109/109 tests passed">
-  <img src="https://img.shields.io/badge/formats-.STL%20%7C%20.SCAD%20%7C%20.DXF-53A4C2?style=flat-square&labelColor=0E1012" alt=".STL, .SCAD, .DXF">
-  <img src="https://img.shields.io/badge/scope-Non--Clinical%20Research-2E6E86?style=flat-square&labelColor=0E1012" alt="Non-Clinical Research">
+  <img src="https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey" alt="Profile views">
 </p>
 
 # Maison Zoe Open Hardware (`maison-zoe-hardware`)
