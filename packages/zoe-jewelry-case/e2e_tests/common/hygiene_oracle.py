@@ -39,13 +39,15 @@ TEXT_SUFFIXES = {
 
 
 def find_markdown_files(root: Path) -> list[str]:
-    """Return relative paths of any .md/.markdown files under root (excluding .git)."""
+    """Return relative paths of stray .md/.markdown files under root (allowing package-root README.md, excluding .git/.pytest_cache)."""
     found: list[str] = []
     for p in root.rglob("*"):
-        if ".git" in p.parts:
+        if ".git" in p.parts or ".pytest_cache" in p.parts:
             continue
         if p.is_file() and p.suffix.lower() in {".md", ".markdown"}:
-            found.append(str(p.relative_to(root)))
+            rel = str(p.relative_to(root))
+            if rel != "README.md":
+                found.append(rel)
     return sorted(found)
 
 

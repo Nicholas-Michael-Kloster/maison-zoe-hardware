@@ -907,7 +907,7 @@ def test_t2_f17_01() -> None:
 
 def test_t2_f17_02() -> None:
     require_file("README.txt")
-    assert not (REPO_ROOT / "README.md").exists()
+    assert (REPO_ROOT / "README.md").is_file()
     assert not find_markdown_files(REPO_ROOT)
 
 

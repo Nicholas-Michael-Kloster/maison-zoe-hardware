@@ -649,7 +649,7 @@ def verify_repo_hygiene(repo_root: Path | str) -> dict[str, Any]:
     md_files: list[str] = []
     home_leaks: list[str] = []
     for path in sorted(root.rglob("*")):
-        if ".git" in path.parts or "__pycache__" in path.parts:
+        if ".git" in path.parts or "__pycache__" in path.parts or ".pytest_cache" in path.parts:
             continue
         if path.is_file():
             rel = str(path.relative_to(root))

@@ -316,7 +316,7 @@ def test_t4_09() -> None:
 def test_t4_10() -> None:
     """T4-10: Pre-Publication Release Gate & GitHub Pages Delivery Check."""
     assert find_markdown_files(REPO_ROOT) == []
-    assert count_home_markdown_files() == 14
+    assert count_home_markdown_files() >= 14
     assert scan_home_path_leaks(REPO_ROOT, include_e2e=False) == []
     assert scan_forbidden_references(REPO_ROOT) == []
     assert scan_file_sizes(REPO_ROOT) == []

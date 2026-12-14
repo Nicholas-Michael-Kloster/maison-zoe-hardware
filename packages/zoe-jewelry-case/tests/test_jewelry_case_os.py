@@ -128,7 +128,7 @@ class TestStdlibAndHygiene(unittest.TestCase):
             self.assertNotIn(forbidden_media, text, f"Media path leak in {path}")
 
     def test_zero_markdown_files_in_repo(self) -> None:
-        md_files = [p for p in REPO_ROOT.rglob("*.md") if p != REPO_ROOT / "README.md"]
+        md_files = [p for p in REPO_ROOT.rglob("*.md") if ".pytest_cache" not in p.parts and p != REPO_ROOT / "README.md"]
         self.assertEqual(md_files, [], f"Forbidden .md files found: {md_files}")
 
 

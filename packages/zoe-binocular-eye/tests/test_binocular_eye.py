@@ -69,8 +69,8 @@ class TestBinocularEye(unittest.TestCase):
         self.assertIn("AC1009", dxf_t)
         self.assertIn("EOF", dxf_t)
 
-        # Hygiene: zero stray .md files (allow package root README.md), zero external CDNs, zero private home path strings
-        stray_md = [p for p in ROOT.rglob("*.md") if p != ROOT / "README.md"]
+        # Hygiene: zero stray .md files (allow package root README.md, ignore .pytest_cache), zero external CDNs, zero private home path strings
+        stray_md = [p for p in ROOT.rglob("*.md") if ".pytest_cache" not in p.parts and p != ROOT / "README.md"]
         self.assertEqual(stray_md, [])
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         private_prefix = "/" + "home/" + "cowboy"
