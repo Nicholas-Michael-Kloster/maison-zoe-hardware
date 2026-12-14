@@ -107,7 +107,7 @@ class TestSafetyAndStdlib(unittest.TestCase):
         self.assertIn("executed=False", footer)
 
     def test_workspace_hygiene_no_md_or_home_path_leaks(self) -> None:
-        md_files = [p for p in REPO_ROOT.rglob("*.md") if ".pytest_cache" not in p.parts]
+        md_files = [p for p in REPO_ROOT.rglob("*.md") if ".pytest_cache" not in p.parts and p != REPO_ROOT / "README.md"]
         self.assertEqual(md_files, [], f"Forbidden markdown files in repo: {md_files}")
 
         forbidden_prefix = "/home/" + "cowboy"

@@ -644,7 +644,7 @@ def verify_preview_png(png_path: Path | str) -> dict[str, Any]:
 
 
 def verify_repo_hygiene(repo_root: Path | str) -> dict[str, Any]:
-    """Verify zero .md files and zero absolute user-home path leaks inside repo_root."""
+    """Verify zero stray .md files (allowing package root README.md) and zero absolute user-home path leaks inside repo_root."""
     root = Path(repo_root)
     md_files: list[str] = []
     home_leaks: list[str] = []
@@ -653,7 +653,7 @@ def verify_repo_hygiene(repo_root: Path | str) -> dict[str, Any]:
             continue
         if path.is_file():
             rel = str(path.relative_to(root))
-            if path.suffix.lower() == ".md":
+            if path.suffix.lower() == ".md" and rel != "README.md":
                 md_files.append(rel)
             if path.suffix.lower() != ".png":
                 try:

@@ -55,7 +55,8 @@ class TestSmartTextiles(unittest.TestCase):
         self.assertIn("STANDARD 25x15 MM", dxf)
         self.assertIn("NANO 12.3x8.3 MM", dxf)
 
-        self.assertEqual(list(ROOT.rglob("*.md")), [])
+        stray_md = [p for p in ROOT.rglob("*.md") if p != ROOT / "README.md"]
+        self.assertEqual(stray_md, [])
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         private_prefix = "/" + "home/" + "cowboy"
         self.assertNotIn(private_prefix, html)

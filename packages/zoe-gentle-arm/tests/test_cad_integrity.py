@@ -428,7 +428,7 @@ class TestVerifyCadCli(unittest.TestCase):
 
 class TestWorkspaceInvariants(unittest.TestCase):
     def test_zero_markdown_and_zero_path_leaks_in_m2_files(self) -> None:
-        md_files = list(_REPO_ROOT.rglob("*.md"))
+        md_files = [p for p in _REPO_ROOT.rglob("*.md") if p != _REPO_ROOT / "README.md"]
         self.assertEqual(md_files, [])
 
         m2_files = (
